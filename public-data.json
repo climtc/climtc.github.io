@@ -280,6 +280,17 @@
       "year": "2026",
       "url": "https://climtc.github.io/projects/snu-learning-sciences-seminar-2026.html",
       "status": "completed"
+    },
+    {
+      "id": "lecture-chungnam-teacher-2026",
+      "type": "presentation",
+      "title": "(기술) 모순의 시대, 사유하는 교실",
+      "event_name": "충남교육청 교사 연수",
+      "venue": "",
+      "event_date": "",
+      "year": "2026",
+      "url": "https://climtc.github.io/projects/chungnam-teacher-lecture-2026.html",
+      "status": "completed"
     }
   ],
   "paper_collection": {

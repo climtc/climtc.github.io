@@ -1,0 +1,747 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>(기술) 모순의 시대, 사유하는 교실 - 충남교육청 교사 연수</title>
+<style>
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css');
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{font-family:'Pretendard',-apple-system,sans-serif;overflow:hidden;background:#06101f;color:#fff;-webkit-font-smoothing:antialiased}
+.deck{position:fixed;inset:0}
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;
+  padding:7vh 8vw;opacity:0;pointer-events:none;transition:opacity .45s ease;
+  background:linear-gradient(150deg,#0A1A33 0%,#14294D 60%,#0E2143 100%)}
+.slide.active{opacity:1;pointer-events:auto}
+.label{color:#38BDF8;font-size:clamp(13px,1.5vw,20px);font-weight:500;letter-spacing:.16em;margin-bottom:2.2vh}
+.head{font-size:clamp(28px,4.2vw,58px);font-weight:800;line-height:1.18;letter-spacing:-.01em}
+.s5head{font-size:clamp(22px,2.9vw,40px)}
+.sub{color:#C7D2E0;font-size:clamp(15px,1.9vw,25px);font-weight:400;line-height:1.55;margin-top:2.4vh;max-width:88%}
+.fine{color:#9FB1C8;font-size:clamp(12px,1.35vw,17px);margin-top:2.6vh;line-height:1.55;max-width:90%}
+.cap{color:#6E83A2;font-size:clamp(11px,1.15vw,14px);margin-top:2.4vh;line-height:1.5}
+.k{color:#FF7A1A;font-weight:700}
+.kc{color:#38BDF8;font-weight:600}
+.kg{color:#E8B84B;font-weight:700}
+/* 표지 */
+.cover .head{font-size:clamp(26px,4.6vw,64px);line-height:1.12}
+.cover .name{margin-top:4vh;font-size:clamp(15px,1.85vw,23px);color:#fff;font-weight:500}
+.cover .meta{margin-top:1.1vh;font-size:clamp(12px,1.45vw,18px);color:#9FB1C8}
+.cover .top{color:#38BDF8;letter-spacing:.2em;font-size:clamp(12px,1.45vw,19px);font-weight:500;margin-bottom:2.6vh}
+.cover .sub{margin-top:2vh;color:#E8B84B;font-weight:500}
+/* 블록 */
+.blocks{display:flex;gap:2.2vw;margin-top:3.2vh}
+.block{flex:1;background:rgba(255,255,255,.04);border:1px solid rgba(120,170,240,.22);
+  border-radius:16px;padding:2.6vh 1.6vw}
+.block h4{color:#38BDF8;font-size:clamp(14px,1.55vw,21px);font-weight:600;margin-bottom:1.2vh}
+.block p{font-size:clamp(13px,1.5vw,20px);font-weight:500;line-height:1.44;color:#E7EEF8}
+.block .big{color:#FF7A1A;font-weight:800}
+.block b{color:#fff;font-weight:700}
+.block.warm{border-color:rgba(255,122,26,.4);background:rgba(255,122,26,.06)}
+.block.warm h4{color:#FF7A1A}
+.block.cool{border-color:rgba(56,189,248,.42);background:rgba(56,189,248,.06)}
+/* 그리드 (3칸/4칸) */
+.grid6{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2vw 1.4vw;margin-top:3vh}
+.grid4{display:grid;grid-template-columns:repeat(2,1fr);gap:1.6vh 1.6vw;margin-top:2.8vh}
+.cell{background:rgba(255,255,255,.04);border:1px solid rgba(120,170,240,.20);border-radius:14px;
+  padding:2.1vh 1.3vw}
+.cell.star{border-color:#E8B84B;background:rgba(232,184,75,.08)}
+.cell.deep{border-color:#FF7A1A;background:rgba(255,122,26,.07)}
+.cell h5{font-size:clamp(14px,1.55vw,22px);font-weight:700;margin-bottom:1vh;color:#fff}
+.cell span{color:#C7D2E0;font-size:clamp(12px,1.2vw,16px);font-weight:400;line-height:1.46;display:block}
+.cell .lett{display:block;font-size:clamp(30px,4vw,58px);font-weight:800;color:#FF7A1A;line-height:1;margin-bottom:.8vh;letter-spacing:.02em}
+.cell.star .lett{color:#E8B84B}.cell.deep .lett{color:#FF9A4D}
+.cell .pair{color:#FF9A4D;font-weight:800}
+.grid6.pairs{grid-template-columns:repeat(3,1fr);gap:1.7vh 1.6vw}
+.grid6.pairs .cell{padding:2.6vh 1.5vw;display:flex;flex-direction:column;justify-content:center}
+.grid6.pairs .cell h5{font-size:clamp(13px,1.4vw,18px);color:#9FB1C8;font-weight:600;margin-bottom:1.3vh}
+.grid6.pairs .cell span{font-size:clamp(18px,2.15vw,28px);color:#EAF1FB;font-weight:700;line-height:1.36}
+.grid6.pairs .cell .pair{color:#FF9A4D;font-weight:800;font-size:1.08em;margin:0 .2em}
+/* 개념 정의 박스 */
+.termbox{margin-top:2.8vh;background:rgba(56,189,248,.06);border:1px solid rgba(56,189,248,.32);border-radius:16px;padding:3vh 2vw;max-width:94%}
+.termbox .def{color:#E7EEF8;font-size:clamp(16px,2vw,29px);font-weight:500;line-height:1.5}
+.termbox.warm{background:rgba(255,122,26,.07);border-color:rgba(255,122,26,.36)}
+/* 흐름 */
+.flow{display:flex;align-items:stretch;gap:1vw;margin-top:3.4vh}
+.flowstep{flex:1;border-top:3px solid #38BDF8;padding-top:1.6vh}
+.flowstep:nth-child(2){border-color:#3B82F6}
+.flowstep:nth-child(3){border-color:#FF7A1A}
+.flowstep:nth-child(4){border-color:#E8B84B}
+.flowstep b{display:block;font-size:clamp(17px,2vw,28px);font-weight:800;margin-bottom:.9vh;color:#fff}
+.flowstep span{color:#9FB1C8;font-size:clamp(12px,1.35vw,18px);font-weight:400;line-height:1.42}
+.loopnote{margin-top:2.6vh;color:#38BDF8;font-size:clamp(13px,1.5vw,20px);font-weight:600}
+.dia{width:100%;max-width:900px;max-height:54vh;height:auto;display:block;margin:1.2vh auto .4vh}
+/* cystrip */
+.cystrip{display:flex;align-items:center;justify-content:center;gap:.5vw;margin:.4vh auto 2.4vh;flex-wrap:wrap}
+.cystrip .st{padding:.55vh 1.1vw;border:1px solid rgba(120,170,240,.32);border-radius:999px;font-size:clamp(12px,1.35vw,19px);color:#9FB1C8;font-weight:600}
+.cystrip .st.on{border-color:#FF7A1A;background:rgba(255,122,26,.16);color:#FFC79A;font-weight:800}
+.cystrip .ar{color:#5E77A6;font-weight:800;font-size:clamp(13px,1.4vw,20px)}
+.cystrip .lp{color:#38BDF8;font-weight:800;margin-left:.35vw;font-size:clamp(14px,1.5vw,22px)}
+/* 레이어 스택 도식 */
+.a10{display:flex;gap:2.6vw;align-items:stretch;margin-top:1.4vh}
+.a10 .dgm{flex:0 0 42%;position:relative;height:clamp(300px,46vh,440px)}
+.a10 .lst{flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:1vh}
+.ecard{border-left:3px solid #38BDF8;padding:.2vh 0 .2vh 1vw}
+.ecard.svc{border-left-color:#FF7A1A}
+.ecard.usr{border-left-color:#E8B84B}
+.ecard.base10{border-left-color:#E8B84B}
+.ecard.base10 h5{color:#E8B84B}
+.ecard h5{color:#38BDF8;font-weight:700;font-size:clamp(13px,1.5vw,21px);margin-bottom:.4vh}
+.ecard.svc h5{color:#FF9A4D}.ecard.usr h5{color:#E8B84B}
+.ecard p{color:#D8E2F0;font-size:clamp(12px,1.22vw,17px);line-height:1.46}
+.ecard p b{color:#fff;font-weight:700;margin-right:.25em}
+.ecard .edu{color:#FF9A4D;font-weight:800}
+.stack{display:flex;flex-direction:column;gap:1vh;justify-content:space-between;height:100%}
+.slayer{flex:1;display:flex;flex-direction:column;justify-content:center;border-radius:12px;padding:1.5vh 1vw;text-align:center;font-weight:800;color:#fff;border:1px solid rgba(120,170,240,.45);background:rgba(56,189,248,.08);font-size:clamp(13px,1.55vw,22px);line-height:1.2}
+.slayer.base{border-color:#E8B84B;background:rgba(232,184,75,.14);color:#E8B84B}
+.slayer.l1{border-color:#5E77A6;background:rgba(65,89,122,.30);color:#DCE6F2}
+.slayer.svc{border-color:#38BDF8;background:rgba(56,189,248,.10)}
+.slayer .lname{font-weight:800}
+.dgm .uparrow{position:absolute;left:6px;top:3%;height:94%;width:22px;z-index:2;display:flex;flex-direction:column;align-items:center}
+.dgm .uparrow::before{content:"";width:0;height:0;border-left:9px solid transparent;border-right:9px solid transparent;border-bottom:13px solid #FF7A1A}
+.dgm .uparrow::after{content:"";flex:1;width:4px;background:#FF7A1A;opacity:.85;border-radius:2px}
+.stack>.srow{flex:1;display:flex;gap:.8vw}
+.stack>.srow>.slayer{flex:1}
+.slayer.gl{border-color:#3FB8A6;background:rgba(63,184,166,.12);color:#BFEDE3}
+.slayer.gbase{border-color:#3FB8A6;background:rgba(63,184,166,.18);color:#A7E7DA}
+/* 번호 행 */
+.rows{display:flex;flex-direction:column;gap:2vh;margin-top:3vh;max-width:94%}
+.rows.tight{gap:1.35vh}
+.row{display:grid;grid-template-columns:max-content 1fr;gap:1.4vw;align-items:baseline}
+.row .n{font-size:clamp(20px,2.5vw,38px);font-weight:800;color:#6E83A2;line-height:1}
+.row .t{font-size:clamp(15px,1.8vw,25px);font-weight:700;color:#fff;line-height:1.3}
+.row .t small{display:block;color:#9FB1C8;font-weight:400;font-size:clamp(12px,1.32vw,17px);margin-top:.5vh;line-height:1.42}
+/* 질문 마스터 */
+.slide.q{justify-content:center}
+.q .qtext{font-size:clamp(24px,3.3vw,50px);font-weight:750;line-height:1.34;max-width:94%;letter-spacing:-.015em}
+.q .qlead{color:#C7D2E0;font-size:clamp(14px,1.6vw,21px);font-weight:400;line-height:1.5;margin-top:3.2vh;max-width:88%}
+.q .qnum{color:#FF7A1A;font-weight:800;font-size:clamp(15px,1.7vw,22px);margin-bottom:2vh;letter-spacing:.04em}
+/* 마무리 */
+.end{align-items:flex-start}
+.end .foot{margin-top:4vh;color:#9FB1C8;font-size:clamp(12px,1.4vw,18px);line-height:1.5}
+.end .foot b{color:#fff;font-weight:600}
+/* chrome */
+.bar{position:fixed;left:0;bottom:0;height:4px;background:#FF7A1A;width:0;transition:width .45s ease;z-index:10}
+.pg{position:fixed;right:2.5vw;bottom:2.4vh;color:#6E83A2;font-size:14px;letter-spacing:.05em;z-index:10}
+.hint{position:fixed;left:2.5vw;bottom:2.4vh;color:#46597a;font-size:13px;z-index:10}
+.runhead{position:absolute;top:3.4vh;left:8vw;right:8vw;display:flex;justify-content:space-between;
+  color:#5B7197;font-size:clamp(11px,1.1vw,14px);letter-spacing:.08em}
+.logo{position:absolute;top:5vh;right:8vw;display:flex;align-items:center;gap:12px}
+.logo b{display:block;color:#fff;font-size:clamp(14px,1.5vw,19px);font-weight:700;letter-spacing:.02em;line-height:1.15}
+.logo small{display:block;color:#9FB1C8;font-size:clamp(10px,1vw,13px);font-weight:400}
+@media(max-width:820px){.blocks,.flow,.a10{flex-direction:column}.grid6{grid-template-columns:1fr}.sub,.termbox{max-width:100%}}
+@media print{
+  html,body{overflow:visible;height:auto}
+  .slide{position:relative;inset:auto;opacity:1;page-break-after:always;min-height:100vh}
+  .bar,.pg,.hint{display:none}
+}
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+
+  
+  <section class="slide cover active">
+    <div class="logo">
+      <svg width="52" height="34" viewBox="0 0 52 34" aria-hidden="true">
+        <circle cx="12" cy="12" r="7" fill="none" stroke="#38BDF8" stroke-width="2.4"/>
+        <circle cx="30" cy="12" r="7" fill="none" stroke="#3B82F6" stroke-width="2.4"/>
+        <circle cx="21" cy="26" r="7" fill="none" stroke="#FF7A1A" stroke-width="2.4"/>
+        <circle cx="40" cy="26" r="7" fill="none" stroke="#E8B84B" stroke-width="2.4"/>
+        <line x1="18" y1="14" x2="24" y2="14" stroke="#4A6088" stroke-width="1.4"/>
+        <line x1="28" y1="19" x2="24" y2="23" stroke="#4A6088" stroke-width="1.4"/>
+      </svg>
+      <div><b>충남교육청 교사 연수</b><small>2026</small></div>
+    </div>
+    <div class="head">(기술) 모순의 시대,<br><span class="k">사유하는 교실</span></div>
+    <div class="sub">모순의 증거 · 성격 · 대응 - 함께 생각할 문제들</div>
+    <div class="name">임완철 (경상국립대학교 · 국가인공지능전략위원회 교육인재분과)</div>
+    <div class="meta">충남교육청 소속 현직 교사 연수 &nbsp;·&nbsp; 2026</div>
+  </section>
+
+  
+  <section class="slide q">
+    <div class="qtext">기술은 무엇을 <span class="k">가능케 하면서</span>,<br>동시에 무엇을 <span class="kg">훼손하는가?</span></div>
+    <div class="qlead">자동차는 우리를 멀리 데려다주었지만 걷는 능력 발달에 부정적인 영향을 미쳤다. 전기는 밤을 밝혔지만 우리의 리듬을 바꿨다. 기술은 언제나 무언가를 열면서 무언가를 닫는다 - AI는 그 모순이 유독 깊은 기술이다.</div>
+  </section>
+
+  
+  <section class="slide">
+    <div class="runhead"><span>강연의 지도</span><span>(기술) 모순의 시대, 사유하는 교실 · 2026</span></div>
+    <div class="label">오늘의 흐름</div>
+    <div class="head s5head">모순의 <span class="kc">증거</span> → 모순의 <span class="k">성격</span> → 모순에 대한 <span class="kg">대응</span></div>
+    <div class="grid6">
+      <div class="cell deep"><h5>Ⅰ · 모순의 증거</h5><span>지금 <b>논의되고 있는 연구 아젠다</b>를 보면, 기술이 품은 모순이 그대로 드러난다.</span></div>
+      <div class="cell star"><h5>Ⅱ · 모순의 성격</h5><span>모순은 시대마다 다르다. 지금 모순이 왜 복잡한지 <b>시대인식</b>으로.</span></div>
+      <div class="cell"><h5>Ⅲ · 모순의 대응</h5><span>이 모순을 국가가 어떻게 다루려는지 - <b>연구센터·전략위</b> 소개.</span></div>
+    </div>
+  </section>
+
+  
+  <section class="slide">
+    <div class="runhead"><span>기술의 모순이란</span><span>(기술) 모순의 시대, 사유하는 교실 · 2026</span></div>
+    <div class="label">도입 · 정의</div>
+    <div class="head s5head">가능케 함 <span class="k">↔</span> 훼손함의 <span class="k">동시성</span></div>
+    <div class="termbox">
+      <div class="def">모순이란, 하나의 기술이 무언가를 <b>가능케 하는 바로 그 방식으로</b> 무언가를 <span class="k">훼손한다</span>는 뜻이다. 부작용이 따로 있는 것이 아니라, 이로움과 해로움이 <span class="kc">같은 동전의 양면</span>이다.</div>
+    </div>
+    <div class="fine">전기가 벽 속으로 숨은 순간 우리는 전기를 ‘생각의 대상’으로 삼지 않게 되었다. 기술이 배경이 되는 순간, 그것은 우리의 비판적 시선에서 사라진다 - 물고기가 물을 의식하지 못하듯. AI는 지금 그 문턱을 넘고 있다.</div>
+    <div class="cap">더 읽어보기 - 『알고리듬을 생각의 대상으로』(임완철, 경상국립대학교출판부) ‘저자의 말’·도입부</div>
+  </section>
+
+  
+  <section class="slide">
+    <div class="runhead"><span>전제 - 모순은 시대마다 다르다</span><span>(기술) 모순의 시대, 사유하는 교실 · 2026</span></div>
+    <div class="label">도입 · 전제</div>
+    <div class="head s5head">모순은 언제나 있었지만, 그 <span class="k">‘수준’</span>은 시대마다 다르다</div>
+    <div class="blocks">
+      <div class="block cool"><h4>산업화 시대</h4><p>기계가 <b>근육</b>을 대신 - 모순은 노동·신체의 문제.</p></div>
+      <div class="block cool"><h4>정보화 시대</h4><p>인터넷이 <b>정보</b>를 확장 - 모순은 접근·격차의 문제.</p></div>
+      <div class="block warm"><h4>AI 시대</h4><p>기술이 <b>인지</b> 자체를 대신 - 모순이 <span class="k">‘생각’</span>을 건드린다.</p></div>
+    </div>
+    <div class="fine">지금의 모순이 특히 복잡한 이유가 여기 있다.</div>
+  </section>
+
+  
+  <section class="slide">
+    <div class="runhead"><span>Ⅰ · 기술의 모순</span><span>(기술) 모순의 시대, 사유하는 교실 · 2026</span></div>
+    <div class="label">Ⅰ</div>
+    <div class="head">기술의 모순<br><span class="k">- 증거로서의 연구 아젠다</span></div>
+  </section>
+
+  
+  <section class="slide">
+    <div class="runhead"><span>왜 국가가 이것을 ‘연구’하는가</span><span>(기술) 모순의 시대, 사유하는 교실 · 2026</span></div>
+    <div class="label">Ⅰ · 증거</div>
+    <div class="head s5head">국가가 연구 과제로 세운다는 것은 <span class="k">‘우리가 아직 모르고 있다’는 확인</span>이다</div>
+    <div class="termbox">
+      <div class="def">2026. 2. 25. 확정 「대한민국 인공지능 행동계획」 - <b>3대 정책축 · 12대 전략분야 · 99개 실행과제</b>. 그 안 <span class="kc">과제 95</span>는 “AI가 교육에 미치는 영향을 국가가 상설로 연구하라”고 권고한다.</div>
+    </div>
+    <div class="fine">이미 답을 아는 문제라면 연구가 필요 없다. 국가가 연구 과제로 세운다는 것은, 이 기술이 <span class="k">이로운지 해로운지 아직 모른다</span>는 뜻 - 바로 그 지점이 오늘 말하는 모순이다.</div>
+    <div class="cap">출처: 「대한민국 인공지능 행동계획(인공지능 기본계획 2026–2028)」 과제 95, 국가인공지능전략위원회, 2026. 2. 25.</div>
+  </section>
+
+  
+  <section class="slide">
+    <div class="runhead"><span>모순 ① 인지 증강 ↔ 외주화</span><span>(기술) 모순의 시대, 사유하는 교실 · 2026</span></div>
+    <div class="label">Ⅰ · 모순 ①</div>
+    <div class="head s5head">사고를 <span class="kc">‘돕는’</span> 것과 사고를 <span class="k">‘대신하는’</span> 것</div>
+    <div class="blocks">
+      <div class="block cool"><h4>인지 증강</h4><p>막막할 때 초안을 만들고, 자료를 묶고, 다른 관점을 보여준다. 사고가 <b>확장</b>된다.</p></div>
+      <div class="block warm"><h4>인지적 외주화·위축</h4><p>도움이 <b>위임</b>이 되면, 스스로 사고하는 근육은 위축될 수 있다.</p></div>
+    </div>
+    <div class="fine">인지과학은 이를 ‘인지적 외주화(cognitive offloading)’라 부른다. 그 경계는 아주 얇다.</div>
+  </section>
+
+  
+  <section class="slide">
+    <div class="runhead"><span>생각의 도구 · 스케일 의존성</span><span>(기술) 모순의 시대, 사유하는 교실 · 2026</span></div>
+    <div class="label">Ⅰ · 생각의 도구 · 스케일</div>
+    <div class="head s5head">“인지적 외주화는 교육에 부정적인가?” - <span class="k">답은 스케일에 의존적이다</span></div>
+    <svg viewBox="0 0 1600 560" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:1180px;max-height:47vh;height:auto;display:block;margin:1.2vh auto .2vh" role="img" aria-label="인지적 외주화의 개념 공간: 발달 스케일과 사회적 스케일">
+      <defs>
+        <marker id="csa" markerWidth="12" markerHeight="12" refX="8" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#38BDF8"/></marker>
+        <linearGradient id="csf" x1="0" y1="1" x2="1" y2="0">
+          <stop offset="0" stop-color="#38BDF8" stop-opacity="0.10"/>
+          <stop offset="1" stop-color="#FF7A1A" stop-opacity="0.10"/>
+        </linearGradient>
+      </defs>
+      <rect x="170" y="70" width="1000" height="390" rx="10" fill="url(#csf)"/>
+      <line x1="170" y1="460" x2="1170" y2="460" stroke="#38BDF8" stroke-width="2.5"/>
+      <line x1="1170" y1="460" x2="1450" y2="460" stroke="#38BDF8" stroke-width="2.5" stroke-dasharray="3 9" marker-end="url(#csa)"/>
+      <text x="170" y="500" text-anchor="middle" fill="#E8B84B" font-size="27" font-weight="800">개인</text>
+      <text x="1170" y="500" text-anchor="middle" fill="#E8B84B" font-size="27" font-weight="800">국가</text>
+      <text x="1400" y="441" text-anchor="middle" fill="#6E83A2" font-size="18">지구행성</text>
+      <text x="670" y="545" text-anchor="middle" fill="#9FB1C8" font-size="21" font-weight="600">사회적 스케일 →</text>
+      <line x1="170" y1="460" x2="170" y2="70" stroke="#38BDF8" stroke-width="2.5" marker-end="url(#csa)"/>
+      <g font-size="23" fill="#C7D2E0" font-weight="600">
+        <line x1="160" y1="435" x2="180" y2="435" stroke="#38BDF8" stroke-width="2.5"/><text x="196" y="442">영유아</text>
+        <line x1="160" y1="345" x2="180" y2="345" stroke="#38BDF8" stroke-width="2.5"/><text x="196" y="352">초·중·고 학생</text>
+        <line x1="160" y1="245" x2="180" y2="245" stroke="#38BDF8" stroke-width="2.5"/><text x="196" y="252">예비전문가</text>
+        <line x1="160" y1="140" x2="180" y2="140" stroke="#38BDF8" stroke-width="2.5"/><text x="196" y="147" fill="#E8B84B" font-weight="800">성인전문가</text>
+      </g>
+      <text transform="rotate(-90 66 275)" x="66" y="275" text-anchor="middle" fill="#9FB1C8" font-size="21" font-weight="600">발달 스케일 →</text>
+      <rect x="486" y="150" width="600" height="70" rx="16" fill="#FF7A1A" fill-opacity="0.12" stroke="#FF7A1A" stroke-width="1.5"/>
+      <text x="786" y="194" text-anchor="middle" fill="#FFC79A" font-size="25" font-weight="800">외주화의 효과 = f(발달·사회 스케일)</text>
+    </svg>
+    <div class="fine">성인 전문가가 계산을 맡기는 것과 어린 학생이 같은 것을 맡기는 것은 <span class="k">완전히 다른 문제</span>다.</div>
+  </section>
+
+  
+  <section class="slide">
+    <div class="runhead"><span>모순 ② 개인 최적화 ↔ 공동체</span><span>(기술) 모순의 시대, 사유하는 교실 · 2026</span></div>
+    <div class="label">Ⅰ · 모순 ②</div>
+    <div class="head s5head">모두가 각자의 최적 경로를 달릴 때, <span class="k">‘함께 배움’</span>은 어떻게 되는가</div>
+    <div class="blocks">
+      <div class="block cool"><h4>개인 최적화 (1:1)</h4><p>맞춤형 학습 앱은 학생 한 명 한 명에게 <b>딱 맞는 문제</b>를 준다. 개인 성취를 최적화한다.</p></div>
+      <div class="block warm"><h4>공동체·협력 약화</h4><p>교실은 원래 <b>함께</b> 배우는 곳 - 설명하고, 토론하고, 함께 지식을 만든다. 그 자리는?</p></div>
+    </div>
+    <div class="fine">개인 최적화가 교실의 공동체성과 협력학습을 강화하는지 약화하는지, <span class="kc">지금 논의되고 있는 물음</span>이다. 이미 교실에서 느끼고 있을 것이다.</div>
+  </section>
+
+  
+  <section class="slide">
+    <div class="runhead"><span>모순 ③ 전문성 증강 ↔ 탈숙련</span><span>(기술) 모순의 시대, 사유하는 교실 · 2026</span></div>
+    <div class="label">Ⅰ · 모순 ③</div>
+    <div class="head s5head">AI 보조교사 - 가르치는 존재를 <span class="kc">증강</span>하는가, <span class="k">탈숙련</span>시키는가</div>
+    <div class="blocks">
+      <div class="block cool"><h4>전문성 증강</h4><p>반복 업무에서 벗어나 <b>학생을 마주할 시간</b>을 되찾는다. 판단의 질이 높아진다.</p></div>
+      <div class="block warm"><h4>탈숙련</h4><p>AI가 만든 수업안을 <b>확인만</b>, 매긴 점수를 <b>승인만</b> 하는 존재로 축소될 위험.</p></div>
+    </div>
+    <div class="fine">가르치는 존재를 걱정거리로 다루려는 게 아니다. 이 갈림길에서 <span class="k">‘증강’의 길을 지키는 조건</span>이 무엇인지가 국가가 물어야 할 질문이다.</div>
+  </section>
+
+  
+  <section class="slide">
+    <div class="runhead"><span>모순 ④ 측정 개선 ↔ 가치 소외</span><span>(기술) 모순의 시대, 사유하는 교실 · 2026</span></div>
+    <div class="label">Ⅰ · 모순 ④</div>
+    <div class="head s5head">측정 가능한 것만 중요해지고, <span class="k">측정 어려운 가치는 밀려난다</span></div>
+    <div class="blocks">
+      <div class="block cool"><h4>측정·데이터로 개선</h4><p>학습 데이터를 모으면 <b>무엇이 효과적인지</b> 알 수 있다. 측정해야 개선한다.</p></div>
+      <div class="block warm"><h4>측정불가 가치 소외</h4><p>호기심·끈기·배려·배움의 기쁨 - <b>교육의 핵심 가치</b>는 대부분 측정하기 어렵다.</p></div>
+    </div>
+    <div class="fine">“기계가 읽기 좋은 형식이 사람이 이해하기 좋은 의미를 밀어낼 수 있다.”</div>
+    <div class="cap">더 읽어보기 - 『알고리듬을 생각의 대상으로』 4장 ‘생각하는 단어’ : 단어의 수학화와 그 값비싼 대가</div>
+  </section>
+
+  
+  <section class="slide">
+    <div class="runhead"><span>모순 ⑤ 보편 접근 ↔ 새 격차</span><span>(기술) 모순의 시대, 사유하는 교실 · 2026</span></div>
+    <div class="label">Ⅰ · 모순 ⑤</div>
+    <div class="head s5head">같은 도구를 준다고 <span class="k">같은 결과</span>가 나오지는 않는다</div>
+    <div class="blocks">
+      <div class="block cool"><h4>보편적 접근·형평</h4><p>‘모두의 AI’ - 모든 국민이 AI를 쓰게 한다. 접근은 <b>형평의 언어</b>다.</p></div>
+      <div class="block warm"><h4>새로운 격차</h4><p>어떤 학생은 사고를 확장하고, 어떤 학생은 판단을 외주화한다. 접근권은 <b>필요조건일 뿐</b>.</p></div>
+    </div>
+    <div class="fine">행동계획도 지적한다 - 농산어촌·소규모 학교, 저소득층·장애·다문화 학생의 격차가 <span class="k">새 형태로</span> 나타날 수 있다(과제 94).</div>
+  </section>
+
+  
+  <section class="slide">
+    <div class="runhead"><span>모순 ⑥ 속도·효율 ↔ 발달</span><span>(기술) 모순의 시대, 사유하는 교실 · 2026</span></div>
+    <div class="label">Ⅰ · 모순 ⑥</div>
+    <div class="head s5head">배움에는 반드시 <span class="k">‘느림’</span>이 필요한 순간이 있다</div>
+    <div class="blocks">
+      <div class="block cool"><h4>속도·효율</h4><p>AI는 빠르고 효율적이다. 초안까지 가는 비용을 크게 낮춘다.</p></div>
+      <div class="block warm"><h4>발달·자율성 훼손</h4><p>헤매고 틀리고 다시 시도하는 <b>느린 과정</b>에서 발달이 일어난다. 그 리듬을 앞지르면?</p></div>
+    </div>
+    <div class="fine">비계(scaffolding)의 원리 - 도움은 스스로 못하는 것을 지원하되 <span class="kc">역량이 자라면 거두어야</span> 한다. 언제 거둘지 선택하는 능력 자체가 나이에 따라 발달한다.</div>
+  </section>
+
+  
+  <section class="slide q">
+    <div class="qnum">Ⅰ · 생각의 도구 · 정리</div>
+    <div class="qtext">“AI가 학습에 좋은가 나쁜가”를 버리고,<br><span class="k">누구에게 · 어떤 발달 단계에서 · 어떤 규모에서 · 어떤 조건에서</span>를 묻자.</div>
+    <div class="qlead">같은 AI 사용도 다섯 살, 열다섯 살, 서른다섯 살 전문가에게 서로 다른 누적 효과를 낳는다. 교실에서 AI를 판단할 때, 늘 스케일을 먼저 물어보라.</div>
+  </section>
+
+  
+  <section class="slide">
+    <div class="runhead"><span>국가수준에서 풀어야 하는 연구 아젠다 (1–5)</span><span>(기술) 모순의 시대, 사유하는 교실 · 2026</span></div>
+    <div class="label">Ⅰ · 소결</div>
+    <div class="head s5head"><span class="k">국가수준에서 풀어야 하는 연구 아젠다</span> (1–5)</div>
+    <div class="rows tight">
+      <div class="row"><span class="n">01</span><span class="t">어떤 AI가 <span class="kc">교육적으로 올바른 AI</span>인가?</span></div>
+      <div class="row"><span class="n">02</span><span class="t">국가수준 AI 기반이 교육에 미치는 영향을 어떻게 <span class="kc">측정·관측·평가</span>할 것인가?</span></div>
+      <div class="row"><span class="n">03</span><span class="t">AI는 가르치는 존재의 <span class="kc">전문성</span>을 언제 증강하고 언제 방해하는가?</span></div>
+      <div class="row"><span class="n">04</span><span class="t">1:1 맞춤교육은 <span class="kc">교실 공동체와 협력학습</span>을 어떻게 바꾸는가?</span></div>
+      <div class="row"><span class="n">05</span><span class="t"><span class="kc">인지적 외주화</span>는 인지발달에 어떤 누적 영향을 미치는가?</span></div>
+    </div>
+  </section>
+
+  
+  <section class="slide">
+    <div class="runhead"><span>국가수준에서 풀어야 하는 연구 아젠다 (6–9)</span><span>(기술) 모순의 시대, 사유하는 교실 · 2026</span></div>
+    <div class="label">Ⅰ · 소결</div>
+    <div class="head s5head"><span class="k">국가수준에서 풀어야 하는 연구 아젠다</span> (6–9)</div>
+    <div class="rows">
+      <div class="row"><span class="n">06</span><span class="t"><span class="kc">AI 리터러시</span>란 무엇인가?</span></div>
+      <div class="row"><span class="n">07</span><span class="t"><span class="kc">교원양성 단계</span>의 어떤 AI 경험이 예비교사에게 어떤 영향을 미치는가?</span></div>
+      <div class="row"><span class="n">08</span><span class="t">전국민 AI 보편 사용은 <span class="kc">교육체제 전체</span>에 어떤 영향을 미치는가?</span></div>
+      <div class="row"><span class="n">09</span><span class="t"><span class="kc">발달 단계</span>에 따라 AI의 영향은 어떻게 달라지는가?</span></div>
+    </div>
+    <div class="fine">이 아홉 질문은 모두 앞서 본 <span class="k">모순의 다른 이름</span>이다.</div>
+  </section>
+
+  
+  <section class="slide">
+    <div class="runhead"><span>근거의 결 - 무엇이 공백인가</span><span>(기술) 모순의 시대, 사유하는 교실 · 2026</span></div>
+    <div class="label">Ⅰ · 근거</div>
+    <div class="head s5head">지금 연구 근거는 <span class="k">매우 얇다</span></div>
+    <div class="blocks">
+      <div class="block"><h4>편중</h4><p>AI 교육 연구는 단기적·탐색적이며 <b>특정 교과·고등교육에 편중</b>.</p></div>
+      <div class="block"><h4>장기 공백</h4><p>챗봇 메타분석은 평균적 긍정 효과를 보고했으나 <b>장기·객관적 사후평가 부족</b>.</p></div>
+      <div class="block warm"><h4>그래서</h4><p>“나쁘다”도 “좋다”도 <b>단정할 근거가 없다.</b> 이 공백이 국가가 서둘러야 할 이유.</p></div>
+    </div>
+  </section>
+
+  
+  <section class="slide">
+    <div class="runhead"><span>Ⅰ부 정리 - 교실의 질문으로</span><span>(기술) 모순의 시대, 사유하는 교실 · 2026</span></div>
+    <div class="label">Ⅰ · 정리</div>
+    <div class="head s5head">가르치는 존재는 그 모순을 <span class="k">국가보다 먼저, 몸으로</span> 마주한다</div>
+    <div class="sub">기술의 모순은 추상적 철학이 아니라, 지금 국가가 연구 과제로 세운 구체적 문제들이다. 그리고 생성형 AI 과제·맞춤형 앱·AI 보조교사·자동 채점 - 이 모든 장면이 <span class="kc">모순의 현장</span>이며, 여러분의 교실에서 매일 일어난다.</div>
+  </section>
+
+  
+  <section class="slide">
+    <div class="runhead"><span>Ⅱ · 시대인식</span><span>(기술) 모순의 시대, 사유하는 교실 · 2026</span></div>
+    <div class="label">Ⅱ</div>
+    <div class="head">시대인식<br><span class="k">- 왜 지금의 모순은 복잡한가</span></div>
+    <div class="sub">모순은 언제나 있었는데, 왜 하필 지금의 모순이 이렇게 다루기 어려운가 - 시대인식으로.</div>
+  </section>
+
+  
+  <section class="slide">
+    <div class="runhead"><span>전제 - 모순의 ‘수준’이 다르다</span><span>(기술) 모순의 시대, 사유하는 교실 · 2026</span></div>
+    <div class="label">Ⅱ · 전제</div>
+    <div class="head s5head">지금의 기술은 우리의 <span class="k">‘인지’ 자체</span>를 대신하기 시작한다</div>
+    <div class="blocks">
+      <div class="block cool"><h4>근육 - 산업화</h4><p>기계가 신체를 대신. 모순은 <b>노동·신체</b>의 문제.</p></div>
+      <div class="block cool"><h4>정보 - 정보화</h4><p>인터넷이 정보를 확장. 모순은 <b>접근·격차</b>의 문제.</p></div>
+      <div class="block warm"><h4>인지 - AI</h4><p>기억·계산·추론·판단을 함께. 모순이 <span class="k">‘생각하는 일’</span>과 얽힌다.</p></div>
+    </div>
+    <div class="fine">근육도 정보도 아닌 <span class="kc">‘생각’ 자체</span>가 기술과 얽히는 것 - 이것이 지금 모순이 유독 복잡한 이유다.</div>
+  </section>
+
+  
+  <section class="slide">
+    <div class="runhead"><span>지금 모순의 다섯 얼굴</span><span>(기술) 모순의 시대, 사유하는 교실 · 2026</span></div>
+    <div class="label">Ⅱ · 개관</div>
+    <div class="head s5head">현재 모순의 복잡성을 <span class="k">다섯 개념</span>으로</div>
+    <div class="grid6">
+      <div class="cell deep"><span class="lett">1</span><h5>인지인프라</h5><span>AI가 사회의 공용 인지 기반이 된다.</span></div>
+      <div class="cell deep"><span class="lett">2</span><h5>하이브리드 인지시스템</h5><span>인간+AI의 공동 인지.</span></div>
+      <div class="cell deep"><span class="lett">3</span><h5>ASI가 건너다 보이는 AGI 시대</h5><span>범용지능 진입, 초지능이 가시권에.</span></div>
+      <div class="cell deep"><span class="lett">4</span><h5>인간이 고안한 모든 것이 계산되는 시대</h5><span>세계의 데이터화·계산화.</span></div>
+      <div class="cell star"><span class="lett">5</span><h5>측정→자동화의 시대</h5><span>측정 가능한 것은 모두 자동화된다.</span></div>
+      <div class="cell"><h5>공통 질문</h5><span>각 개념마다 <span class="kc">“우리 교실에서는?”</span>을 함께 묻는다.</span></div>
+    </div>
+  </section>
+
+  
+  <section class="slide">
+    <div class="runhead"><span>시대인식 ① 인지인프라</span><span>(기술) 모순의 시대, 사유하는 교실 · 2026</span></div>
+    <div class="label">Ⅱ · 시대인식 ①</div>
+    <div class="head s5head">핸드폰이 통신인프라가 되었듯, <span class="k">AI가 인지인프라</span>가 된다</div>
+    <div class="termbox">
+      <div class="def">사회 구성원 다수가 기억·검색·계산·작문·판단을 <b>그 위에서, 그것을 통해, 그것에 기대어</b> 하게 되는 <span class="kc">사회적 기반</span>. 도로가 이동의 기반이고 전기가 생활의 기반이듯.</div>
+    </div>
+    <div class="fine">공공재이면서 <span class="k">동시에</span>, 그것 없이는 생각하기 어려워지는 <span class="k">의존 구조</span>이기도 하다.</div>
+  </section>
+
+  
+  <section class="slide">
+    <div class="runhead"><span>시대인식 ① 우리 교실에서는</span><span>(기술) 모순의 시대, 사유하는 교실 · 2026</span></div>
+    <div class="label">Ⅱ · 교실 질문 ①</div>
+    <div class="head s5head">이미 AI 위에서 자라는 아이를, <span class="k">어떻게 기를 것인가</span></div>
+    <div class="sub">인프라는 평소엔 보이지 않는다 - 전기가 끊겨봐야 느끼듯. 학생은 학교에 오기 전에 이미 AI 위에 서 있다. 교육의 <span class="kc">출발점 자체</span>가 달라진 것이다. “AI를 수업에 넣을까 말까”가 아니라, <span class="k">“이미 AI 위에서 자라는 아이를 어떻게 기를 것인가”</span>가 진짜 질문이다.</div>
+    <div class="cap">더 읽어보기 - 『알고리듬을 생각의 대상으로』 1장 ‘생각하는 안경’·3장 ‘생각하는 책’ : 기술이 인지의 배경으로 스며드는 과정</div>
+  </section>
+
+  
+  <section class="slide">
+    <div class="runhead"><span>시대인식 ② 하이브리드 인지</span><span>(기술) 모순의 시대, 사유하는 교실 · 2026</span></div>
+    <div class="label">Ⅱ · 시대인식 ②</div>
+    <div class="head s5head">인간의 생각과 기계의 제안이 <span class="k">하나의 흐름</span>으로 얽힌다</div>
+    <div class="termbox">
+      <div class="def">각자 따로 작동한 뒤 결과만 주고받는 게 아니라, <b>하나의 사고 흐름 안에서 얽혀</b> 작동하는 상태이다.</div>
+    </div>
+    <div class="fine">AI와 함께 초안을 만들고 다듬을 때, 그 생각은 온전히 나의 것도, 온전히 기계의 것도 아니다.</div>
+  </section>
+
+  
+  <section class="slide q">
+    <div class="qnum">Ⅱ · 교실 질문 ②</div>
+    <div class="qtext">학생이 AI와 함께 쓴 에세이에서,<br><span class="k">어디까지가 그 학생의 사고인가?</span></div>
+    <div class="qlead">이것은 표절 여부의 문제가 아니라 ‘사고의 주체가 누구인가’의 문제다. 우리는 이 경계를 어떻게 평가하고, 어떻게 가르쳐야 하는가. · 더 읽어보기 - 『알고리듬을 생각의 대상으로』 9장 ‘하이브리드 인지 시스템’·10장 ‘이상한 루프 속에서 생각하기’</div>
+  </section>
+
+  
+  <section class="slide">
+    <div class="runhead"><span>시대인식 ③ AGI·ASI</span><span>(기술) 모순의 시대, 사유하는 교실 · 2026</span></div>
+    <div class="label">Ⅱ · 시대인식 ③</div>
+    <div class="head s5head"><span class="k">ASI가 건너다 보이는</span> AGI 시대</div>
+    <div class="termbox">
+      <div class="def">기술은 특정 과제만 잘하는 AI를 넘어 범용지능으로 향하고, 그 너머엔 인간을 능가하는 초지능이 <b>가시권</b>에 든다. 얼마나 빠를지는 아무도 확언하지 못한다.</div>
+    </div>
+    <div class="fine">분명한 것 - 우리가 <span class="k">통제하고 예측하기 점점 어려운</span> 시스템과 함께 살게 된다. 정렬(alignment)·통제·예측 불가능성.</div>
+  </section>
+
+  
+  <section class="slide">
+    <div class="runhead"><span>시대인식 ③ 우리 교실에서는</span><span>(기술) 모순의 시대, 사유하는 교실 · 2026</span></div>
+    <div class="label">Ⅱ · 교실 질문 ③</div>
+    <div class="head s5head">‘AI 잘 쓰는 법’으로 충분한가, <span class="k">설계·감사·거리두기</span>를 가르칠 것인가</div>
+    <div class="sub">예측 불가능한 시스템과 함께 살아갈 세대에게 필요한 것은 사용법을 넘어선 <span class="kc">비판적 거리감</span>이다. 그 AI를 설계하고, 감사하고, 필요할 때 거리를 둘 줄 아는 사람을 길러야 한다.</div>
+    <div class="cap">더 읽어보기 - 『알고리듬을 생각의 대상으로』 7장 ‘스스로를 개선하는 알고리듬 역설’ : 스스로 진화하는 시스템의 예측 불가능성</div>
+  </section>
+
+  
+  <section class="slide">
+    <div class="runhead"><span>시대인식 ④ 계산 가능한 세계</span><span>(기술) 모순의 시대, 사유하는 교실 · 2026</span></div>
+    <div class="label">Ⅱ · 시대인식 ④</div>
+    <div class="head s5head">인간이 만든 거의 모든 것이 <span class="k">계산의 대상</span>이 된다</div>
+    <div class="termbox">
+      <div class="def">소리·글·이미지·기록·관계·제도가 기계가 읽고 다루는 대상이 된다. 저장을 넘어 <b>비교·분류·예측·생성·결합</b>될 수 있다는 뜻 - 단순한 디지털화가 아니다.</div>
+    </div>
+    <div class="fine">교과서·생활기록·평가자료도 이제 <span class="kc">인간 독자와 기계 독자를 동시에 갖는</span> 공적 기록이 된다.</div>
+  </section>
+
+  
+  <section class="slide">
+    <div class="runhead"><span>시대인식 ④ 우리 교실에서는</span><span>(기술) 모순의 시대, 사유하는 교실 · 2026</span></div>
+    <div class="label">Ⅱ · 교실 질문 ④</div>
+    <div class="head s5head">숫자가 되지 못한 성장은 <span class="k">어디로 가는가</span></div>
+    <div class="sub">계산 가능한 것은 점점 중요해지고, 계산되지 않는 것은 조용히 소외된다. 기록이 풍부해질수록 <span class="kc">감시와 낙인</span>의 가능성도 커진다. 교육 문서는 사람이 읽기 좋으면서 <span class="k">동시에</span> 기계가 오·남용하기 어렵게 설계되어야 한다.</div>
+    <div class="cap">더 읽어보기 - 『알고리듬을 생각의 대상으로』 4장 ‘생각하는 단어’ : 계산될 때 무엇이 남고 무엇이 사라지는가</div>
+  </section>
+
+  
+  <section class="slide">
+    <div class="runhead"><span>시대인식 ⑤ 측정→자동화</span><span>(기술) 모순의 시대, 사유하는 교실 · 2026</span></div>
+    <div class="label">Ⅱ · 시대인식 ⑤</div>
+    <div class="head s5head">측정할 수 있는 것은 결국 <span class="k">자동화된다</span></div>
+    <div class="flow">
+      <div class="flowstep"><b>측정</b><span>수행을 데이터로 포착</span></div>
+      <div class="flowstep"><b>데이터화</b><span>비교·분석 가능해짐</span></div>
+      <div class="flowstep"><b>예측</b><span>패턴으로 다음을 추정</span></div>
+      <div class="flowstep"><b>자동화</b><span>인간 역할이 재편됨</span></div>
+    </div>
+    <div class="fine">채점·자료 정리·반복 피드백처럼 <span class="kc">측정 가능한 업무</span>는 하나씩 기계로 넘어간다. 얼핏, 인간의 자리가 좁아지는 듯 보인다.</div>
+  </section>
+
+  
+  <section class="slide">
+    <div class="runhead"><span>시대인식 ⑤ 역설</span><span>(기술) 모순의 시대, 사유하는 교실 · 2026</span></div>
+    <div class="label">Ⅱ · 시대인식 ⑤ · 역설</div>
+    <div class="head s5head">남는 것은 <span class="k">측정 불가능한 영역</span> - 그곳에 교육의 핵심이 있다</div>
+    <div class="termbox warm">
+      <div class="def">측정 가능한 것이 모두 자동화된다면, 인간에게 남는 것은 <b>측정 불가능한 영역</b>이다. 아이의 눈빛을 읽는 일, 좌절한 학생 곁에 있는 일, 함께 질문을 세우는 일, 신뢰를 쌓는 일 - <span class="k">이것들은 자동화되지 않는다.</span></div>
+    </div>
+    <div class="fine">자동화의 시대는 역설적으로 <span class="kg">가르치는 존재의 대체 불가능성</span>을 또렷하게 드러낸다. 다만 그 자리를 지키려면, 무엇이 우리의 몫인지 <span class="kc">스스로 분명히 말할 수</span> 있어야 한다.</div>
+  </section>
+
+  
+  <section class="slide">
+    <div class="runhead"><span>다섯 얼굴이 하나로</span><span>(기술) 모순의 시대, 사유하는 교실 · 2026</span></div>
+    <div class="label">Ⅱ · 종합</div>
+    <div class="head s5head">다섯 시대인식이 공통으로 건드리는 것은 하나 - <span class="k">‘인지’</span></div>
+    <div class="sub">인지인프라가 깔리고, 인간과 AI의 사고가 하이브리드로 얽히고, 예측 불가능한 지능이 다가오고, 세계가 계산의 대상이 되고, 측정 가능한 모든 것이 자동화된다. 이 다섯이 공통으로 건드리는 것은 <span class="kc">우리가 생각하는 능력 그 자체</span>다. 산업화가 근육을, 정보화가 정보를 다뤘다면, 지금의 모순은 <span class="k">‘생각’ 자체</span>를 다룬다.</div>
+  </section>
+
+  
+  <section class="slide">
+    <div class="runhead"><span>왜 이것이 가르치는 존재의 문제인가</span><span>(기술) 모순의 시대, 사유하는 교실 · 2026</span></div>
+    <div class="label">Ⅱ · 가르치는 존재의 자리</div>
+    <div class="head s5head">교육의 핵심 가치는 대부분 <span class="k">측정 불가능한 영역</span>에 있다</div>
+    <div class="sub">사고력·자율성·공동체·판단·책임 - 데이터로 환원되지 않는다. 그런데 지금의 기술은 측정 가능한 것을 중심으로 세계를 재편한다. 그러니 측정 불가능한 가치를 지키고, 대변하고, 가르치는 일은 <span class="k">자동으로 되지 않는다.</span> 누군가 의식적으로 그 자리를 지켜야 한다 - 저는 그 누군가가 <span class="kg">가르치는 존재</span>라고 생각한다.</div>
+  </section>
+
+  
+  <section class="slide">
+    <div class="runhead"><span>브릿지 - 국가는 어떻게 다루는가</span><span>(기술) 모순의 시대, 사유하는 교실 · 2026</span></div>
+    <div class="label">Ⅱ → Ⅲ</div>
+    <div class="head s5head">인지를 건드리는, 복잡하고 <span class="k">근거가 얇은</span> 모순 - 국가는 어떻게 다루려 하는가</div>
+    <div class="sub">개별 문제마다 대증요법을 쓰는 것이 아니라, 조금 다른 방식으로 접근한다.</div>
+  </section>
+
+  
+  <section class="slide">
+    <div class="runhead"><span>Ⅲ · 정부의 계획</span><span>(기술) 모순의 시대, 사유하는 교실 · 2026</span></div>
+    <div class="label">Ⅲ</div>
+    <div class="head">정부의 계획<br><span class="k">- 모순을 다루는 구조</span></div>
+  </section>
+
+  
+  <section class="slide">
+    <div class="runhead"><span>대응 원리 - 3단계 구조</span><span>(기술) 모순의 시대, 사유하는 교실 · 2026</span></div>
+    <div class="label">Ⅲ · 대응 원리</div>
+    <div class="head s5head">대증요법이 아니라 <span class="k">장기 아젠다 → 연구센터 → 전략위</span></div>
+    <div class="rows tight">
+      <div class="row"><span class="n">1</span><span class="t">장기 연구 아젠다로 설정<small>모순을 그때그때 처리할 문제가 아니라, 계속 연구할 과제로 세운다</small></span></div>
+      <div class="row"><span class="n">2</span><span class="t">연구센터가 상설로 담당<small>흩어진 연구를 한데 모아 지속적으로 돌린다</small></span></div>
+      <div class="row"><span class="n">3</span><span class="t">전략위원회가 국가 차원에서 조정<small>부처 간 조정·이행점검으로 추진한다</small></span></div>
+    </div>
+    <div class="fine">답을 정해놓고 밀어붙이는 게 아니라, <span class="kc">모른다는 것을 인정하고 연구 구조를 세우는</span> 방식이다.</div>
+  </section>
+
+  
+  <section class="slide">
+    <div class="runhead"><span>연구 아젠다의 순환</span><span>(기술) 모순의 시대, 사유하는 교실 · 2026</span></div>
+    <div class="label">Ⅲ · 순환</div>
+    <div class="head s5head">아젠다는 한 번 정하고 끝이 아니라 <span class="k">생성·공유·평가·갱신</span>의 순환</div>
+    <svg class="dia" viewBox="0 0 1040 540" role="img" aria-label="생성·공유·평가·갱신 순환이 데이터 플랫폼 위에서 작동하고, 데이터 플랫폼은 국가수준 인지인프라 위에 구축됨">
+      <defs>
+        <marker id="a3" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M1,1 L8,4.5 L1,8 Z" fill="#38BDF8"/></marker>
+        <marker id="ob" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M1,1 L8,4.5 L1,8 Z" fill="#FF7A1A"/></marker>
+      </defs>
+      <path d="M850,138 C850,52 190,52 190,138" fill="none" stroke="#38BDF8" stroke-width="2.4" stroke-dasharray="2 8" marker-end="url(#a3)"/>
+      <text x="520" y="44" text-anchor="middle" fill="#7FC7F5" font-size="17" font-weight="800">↺ 갱신에서 다시 생성으로 · 지속 순환</text>
+      <g>
+        <rect x="115" y="138" width="150" height="92" rx="13" fill="rgba(255,255,255,.06)" stroke="#38BDF8" stroke-width="1.8"/>
+        <text x="190" y="182" text-anchor="middle" fill="#fff" font-size="23" font-weight="800">생성</text><text x="190" y="210" text-anchor="middle" fill="#9FB1C8" font-size="14">문제 발굴</text>
+        <rect x="335" y="138" width="150" height="92" rx="13" fill="rgba(255,255,255,.06)" stroke="#38BDF8" stroke-width="1.8"/>
+        <text x="410" y="182" text-anchor="middle" fill="#fff" font-size="23" font-weight="800">공유</text><text x="410" y="210" text-anchor="middle" fill="#9FB1C8" font-size="14">공통 형식으로</text>
+        <rect x="555" y="138" width="150" height="92" rx="13" fill="rgba(255,255,255,.06)" stroke="#38BDF8" stroke-width="1.8"/>
+        <text x="630" y="182" text-anchor="middle" fill="#fff" font-size="23" font-weight="800">평가</text><text x="630" y="210" text-anchor="middle" fill="#9FB1C8" font-size="14">공통 기준 · CAM</text>
+        <rect x="775" y="138" width="150" height="92" rx="13" fill="rgba(255,255,255,.06)" stroke="#38BDF8" stroke-width="1.8"/>
+        <text x="850" y="182" text-anchor="middle" fill="#fff" font-size="23" font-weight="800">갱신</text><text x="850" y="210" text-anchor="middle" fill="#9FB1C8" font-size="14">근거 따라 수정</text>
+      </g>
+      <g stroke="#38BDF8" stroke-width="2.6" fill="none" marker-end="url(#a3)">
+        <line x1="268" y1="184" x2="330" y2="184"/><line x1="488" y1="184" x2="550" y2="184"/><line x1="708" y1="184" x2="770" y2="184"/>
+      </g>
+      <line x1="520" y1="234" x2="520" y2="350" stroke="#38BDF8" stroke-width="3" stroke-dasharray="6 6" marker-end="url(#a3)"/>
+      <text x="540" y="298" fill="#9FD8F5" font-size="15" font-weight="700">데이터 플랫폼 위에서 작동</text>
+      <rect x="250" y="356" width="540" height="52" rx="13" fill="#38BDF8" fill-opacity=".16" stroke="#38BDF8" stroke-width="2.2"/>
+      <text x="520" y="390" text-anchor="middle" fill="#CDE66B" font-size="24" font-weight="800">데이터 플랫폼</text>
+      <line x1="520" y1="410" x2="520" y2="452" stroke="#FF7A1A" stroke-width="3" marker-end="url(#ob)"/>
+      <text x="612" y="440" fill="#FFB07A" font-size="15" font-weight="700">인지인프라 위에 구축</text>
+      <rect x="80" y="458" width="880" height="60" rx="13" fill="#E8B84B" fill-opacity=".16" stroke="#E8B84B" stroke-width="2.4"/>
+      <text x="520" y="496" text-anchor="middle" fill="#F6E7B0" font-size="24" font-weight="800">국가수준 인지인프라</text>
+    </svg>
+    <div class="loopnote">↺ 평가 기준은 <span class="kg">CAM</span> - Can(할 수 있는가) · wAnt(원하는가) · Must(반드시 물어야 하는가).</div>
+  </section>
+
+  
+  <section class="slide">
+    <div class="runhead"><span>연구센터 - 근거·구성</span><span>(기술) 모순의 시대, 사유하는 교실 · 2026</span></div>
+    <div class="label">Ⅲ · 연구센터</div>
+    <div class="head s5head">(가칭)국가 AI 교육 연구센터 - <span class="k">과제 95</span>가 근거</div>
+    <div class="blocks">
+      <div class="block cool"><h4>데이터 인프라 연계</h4><p>교육 AI 기술 연구와 <b>데이터 인프라</b>를 연계한다.</p></div>
+      <div class="block cool"><h4>협력 네트워크</h4><p><b>산업계·연구기관</b>과 협력 네트워크를 만든다.</p></div>
+      <div class="block warm"><h4>국가 모델 기반</h4><p><b>국가 파운데이션 모델</b> 기반의 교육 AI 연구 체계.</p></div>
+    </div>
+    <div class="fine">요컨대 흩어진 연구를 <span class="kc">한데 모아 상설로</span> 돌리자는 것.</div>
+    <div class="cap">출처: 「대한민국 인공지능 행동계획」 과제 95(민관 협력형 AI 교육정책 연구 체계 구축), 2026. 2. 25.</div>
+  </section>
+
+  
+  <section class="slide">
+    <div class="runhead"><span>인프라 아키텍처 - 교육AI의 자리</span><span>(기술) 모순의 시대, 사유하는 교실 · 2026</span></div>
+    <div class="label">Ⅲ · 아키텍처</div>
+    <div class="head s5head">교육AI는 이 아키텍처의 <span class="k">여러 서비스 중 하나</span></div>
+    <div class="a10">
+      <div class="dgm">
+        <div class="uparrow" aria-hidden="true"></div>
+        <div class="stack" style="margin-left:40px">
+          <div class="slayer"><span class="lname">사용자</span></div>
+          <div class="slayer svc"><span class="lname">AI 서비스 · 애플리케이션</span></div>
+          <div class="srow">
+            <div class="slayer l1"><span class="lname">독자 파운데이션 모델</span></div>
+            <div class="slayer gl"><span class="lname">글로벌 파운데이션 모델</span></div>
+          </div>
+          <div class="srow">
+            <div class="slayer base"><span class="lname">국가수준 인지인프라</span></div>
+            <div class="slayer gbase"><span class="lname">글로벌 인지인프라</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="lst">
+        <div class="ecard usr"><h5>사용자</h5><p>개인(전국민)·기관(학교·교육청)·체제(교과서·교육과정)·사회인프라·AI 에이전트</p></div>
+        <div class="ecard svc"><h5>AI 서비스 · 애플리케이션</h5><p><span class="edu">교육AI</span> · 모두의AI · 행정·민원 AI · 의료·복지 AI · 상담 AI</p></div>
+        <div class="ecard"><h5>파운데이션 모델</h5><p><b>독자(국가)</b> · <b>글로벌</b> 모델 · 데이터 · 클라우드</p></div>
+        <div class="ecard base10"><h5>인지인프라</h5><p><b>국가수준</b> · <b>글로벌</b> : 공용으로 제공되는 모델·데이터·규칙의 공통 기반</p></div>
+      </div>
+    </div>
+    <div class="fine">교육을 잘하려면 결국 그 아래 <span class="k">인지인프라를 어떻게 설계하느냐</span>가 핵심이 된다.</div>
+  </section>
+
+  
+  <section class="slide">
+    <div class="runhead"><span>국가인공지능전략위원회 (공개 사실)</span><span>(기술) 모순의 시대, 사유하는 교실 · 2026</span></div>
+    <div class="label">Ⅲ · 전략위</div>
+    <div class="head s5head">「AI기본법」 근거 <span class="k">대통령 직속 법정 기구</span></div>
+    <div class="blocks">
+      <div class="block"><h4>위상</h4><p>「AI기본법」에 근거한 <b>대통령 직속</b> 법정 기구. 2026. 2. 25. 행동계획 확정.</p></div>
+      <div class="block"><h4>역할</h4><p>기본계획 <b>심의·의결</b>, 부처 간 <b>조정·이행점검</b>, AI 핵심 <b>인재 양성</b> 등.</p></div>
+      <div class="block warm"><h4>구조</h4><p>연구센터가 <b>연구</b>를, 전략위가 국가 차원의 <b>조정·추진</b>을 담당.</p></div>
+    </div>
+    <div class="cap">출처: 「AI기본법」 및 「대한민국 인공지능 행동계획」(2026) 공개 자료 수준으로만 서술</div>
+  </section>
+
+  
+  <section class="slide">
+    <div class="runhead"><span>종합 - 오늘의 전체 지도</span><span>(기술) 모순의 시대, 사유하는 교실 · 2026</span></div>
+    <div class="label">Ⅲ · 종합</div>
+    <div class="head s5head">모순 → 아젠다 → 센터 → 전략위</div>
+    <div class="flow">
+      <div class="flowstep"><b>모순 (Ⅰ)</b><span>가능케 함 ↔ 훼손함. 국가가 연구 과제로 세운 여섯 모순.</span></div>
+      <div class="flowstep"><b>성격 (Ⅱ)</b><span>‘인지’를 건드리는 복잡한 모순. 다섯 시대인식.</span></div>
+      <div class="flowstep"><b>대응 (Ⅲ)</b><span>장기 아젠다 → 연구센터가 담당.</span></div>
+      <div class="flowstep"><b>조정</b><span>전략위원회가 국가 차원에서 조정·추진.</span></div>
+    </div>
+    <div class="fine">모순의 <span class="kc">증거</span> → <span class="k">성격</span> → <span class="kg">대응</span>. 오늘 강연의 전체 지도다.</div>
+  </section>
+
+  
+  <section class="slide">
+    <div class="runhead"><span>마무리 - 배경이 된 기술을 다시 응시하기</span><span>(기술) 모순의 시대, 사유하는 교실 · 2026</span></div>
+    <div class="label">마무리 · 사유하는 교실</div>
+    <div class="head s5head">배경이 된 것을 다시 <span class="k">생각의 대상</span>으로 끌어올리는 일</div>
+    <div class="sub">기술은 배경이 되는 순간 우리의 비판적 시선에서 사라진다 - 물고기가 물을 묻지 않듯. 그런데 교육은 정확히 <span class="kc">그 반대의 일</span>을 하는 곳이다. 당연해 보이는 것을 다시 낯설게 보고, 배경이 된 것을 다시 생각의 대상으로 끌어올리는 것 - 그것이 사유이고, 그것이 <span class="k">‘사유하는 교실’</span>이다.</div>
+    <div class="cap">더 읽어보기 - 『알고리듬을 생각의 대상으로 - 알고리듬, 생각, 역설』(임완철, 경상국립대학교출판부)</div>
+  </section>
+
+  
+  <section class="slide">
+    <div class="runhead"><span>가르치는 존재의 자리 - 동료 전문가로서</span><span>(기술) 모순의 시대, 사유하는 교실 · 2026</span></div>
+    <div class="label">마무리 · 가르치는 존재의 자리</div>
+    <div class="head s5head">가르치는 존재의 판단과 전문성은 AI 시대에 <span class="k">더 필요해진다</span></div>
+    <div class="sub">AI가 가르치는 존재를 위협한다는 이야기를 하려는 게 아니다. 탈숙련의 우려는 실재하고, 그 걱정에 깊이 공감한다. 그러나 다섯 시대인식이 보여준 것은, <span class="kc">측정 불가능한 교육의 핵심 가치</span>를 지키는 일이 오히려 더 중요해진다는 것이었다. 그 자리를 지킬 수 있는 사람은 가르치는 존재다. 국가가 물어야 할 질문들을, 여러분은 이미 <span class="k">교실에서 몸으로</span> 묻고 있다. <span class="k">반드시 풀어야 할 연구 아젠다를 제안해주세요.</span></div>
+  </section>
+
+  
+  <section class="slide q">
+    <div class="qnum">교실로 가져갈 열린 질문 ①</div>
+    <div class="qtext">AI에게 <span class="kc">넘겨도 되는 사고</span>와<br><span class="k">절대 넘기면 안 되는 사고</span>의 경계는 어디입니까?</div>
+    <div class="qlead">어떤 과제는 AI와 함께해도 좋고, 어떤 과제는 반드시 스스로 헤매야 한다. 그 선을 어디에 그으시겠습니까?</div>
+  </section>
+
+  
+  <section class="slide q">
+    <div class="qnum">교실로 가져갈 열린 질문 ②</div>
+    <div class="qtext">우리 교실에서 <span class="k">‘측정되지 않아서’</span> 사라지고 있는<br>소중한 것은 무엇입니까?</div>
+    <div class="qlead">데이터로 남지 않지만 지켜야 할 배움의 가치가 있다면, 그것을 어떻게 눈에 보이게 만들고 지킬 수 있을까요?</div>
+  </section>
+
+  
+  <section class="slide q">
+    <div class="qnum">연구 아젠다를 제안해주세요.</div>
+    <div class="qtext">지금 논의되는 연구 질문 가운데, 여러분의 교실이<br>가장 좋은 <span class="k">‘증거’</span>를 제공할 수 있는 질문은?</div>
+    <div class="qlead">이 연구는 멀리 있는 전문가만의 일이 아니다. 여러분의 교실이 바로 그 답이 만들어지는 현장이며, 여러분이 관찰한 것이 곧 국가의 근거가 된다.</div>
+  </section>
+
+  
+  <section class="slide end">
+    <div class="label">마무리</div>
+    <div class="head">좋은 인지인프라는 더 많은 것을 <span class="kc">대신해 주는</span> 체제가 아니라,<br>인간이 더 높은 <span class="k">질문·판단·책임</span>을 감당하도록 <span class="kg">돕는</span> 체제다.</div>
+    <div class="sub">(기술) 모순의 시대에, 사유하는 교실을 지켜 주십시오. 그 일을 국가보다 먼저 하고 계신 여러분께 감사드립니다.</div>
+    <div class="foot"><b>임완철</b> · 경상국립대학교 · 국가인공지능전략위원회 교육인재분과<br>출처: 「대한민국 인공지능 행동계획(2026–2028)」(2026.2.25.) · 『알고리듬을 생각의 대상으로』(경상국립대학교출판부)</div>
+  </section>
+
+</div>
+<div class="bar" id="bar"></div>
+<div class="pg" id="pg"></div>
+<div class="hint">← → 또는 클릭으로 이동 · F 전체화면</div>
+<script>
+const slides=[...document.querySelectorAll('.slide')];let i=0;
+function show(n){i=Math.max(0,Math.min(slides.length-1,n));
+  slides.forEach((s,k)=>s.classList.toggle('active',k===i));
+  document.getElementById('bar').style.width=((i+1)/slides.length*100)+'%';
+  document.getElementById('pg').textContent=(i+1)+' / '+slides.length;}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){show(i+1);e.preventDefault();}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){show(i-1);}
+  else if(e.key==='Home'){show(0);}else if(e.key==='End'){show(slides.length-1);}
+  else if(e.key==='f'||e.key==='F'){if(!document.fullscreenElement)document.documentElement.requestFullscreen();else document.exitFullscreen();}});
+document.getElementById('deck').addEventListener('click',e=>{
+  const x=e.clientX/window.innerWidth;show(x<0.25?i-1:i+1);});
+let tx=null;
+addEventListener('touchstart',e=>tx=e.changedTouches[0].clientX,{passive:true});
+addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)show(i+(d<0?1:-1));tx=null;},{passive:true});
+show(0);
+</script>
+</body>
+</html>
