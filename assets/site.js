@@ -21,6 +21,9 @@
       item.hidden = !match;
       count += Number(match);
     });
+    document.querySelectorAll(".presentation-group").forEach(group => {
+      group.hidden = !group.querySelector(".searchable:not([hidden])");
+    });
     sections.forEach(section => { section.hidden = ![...section.querySelectorAll(".searchable")].some(item => !item.hidden); });
     clear.hidden = !query;
     document.getElementById("no-results").hidden = count > 0;

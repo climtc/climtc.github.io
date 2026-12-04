@@ -6,3 +6,19 @@
 .about{grid-template-columns:.55fr 1.1fr 2fr}.about>div{min-width:0}.about-copy p{font-size:14px;line-height:1.95;color:#536459;word-break:keep-all;overflow-wrap:anywhere}.about-copy p+p{margin-top:14px}.about-copy p:first-child{font:500 21px/1.75 var(--serif);color:var(--green)}.about-meta{margin-top:20px}.about-meta p+p{margin-top:6px}.about-email{color:var(--green);text-decoration:underline;text-underline-offset:4px;overflow-wrap:anywhere}
 @media(max-width:800px){.about{grid-template-columns:.6fr 2fr}.about-copy{grid-column:2}}
 @media(max-width:540px){.about{grid-template-columns:1fr;gap:22px}.about-copy{grid-column:auto}.about-copy p:first-child{font-size:20px}}
+
+.presentation-group > h3 { margin: 24px 0 6px; font-size: 17px; color: var(--green); }
+.presentation { display: grid; grid-template-columns: minmax(8rem, 11rem) minmax(0,1fr); gap: 24px; padding: 25px 0; border-top: 1px solid var(--line); scroll-margin-top: 20px; }
+.presentation[hidden], .presentation-group[hidden] { display: none; }
+.presentation-date { color: var(--ink); font-size: 14px; font-variant-numeric: tabular-nums; }
+.presentation-date span { display: block; font-size: 12px; color: var(--muted); }
+.presentation-body h4 { margin: 0 0 12px; font: 24px/1.45 var(--serif); overflow-wrap: anywhere; }
+.presentation-body > p, .presentation-body dl { max-width: 62em; margin: 8px 0; line-height: 1.8; }
+.presentation-body dl { color: var(--muted); font-size: 13px; }
+.presentation-body dl div { display: flex; gap: 12px; }
+.presentation-body dt { min-width: 3em; }
+.presentation-body dd { margin: 0; overflow-wrap: anywhere; }
+@media (max-width: 600px) {
+  .presentation { grid-template-columns: 1fr; gap: 8px; }
+  .presentation-date { display: flex; align-items: baseline; flex-wrap: wrap; gap: 10px; }
+}
