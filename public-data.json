@@ -214,6 +214,26 @@
         "생각",
         "역설"
       ]
+    },
+    {
+      "id": "lecture-kangwon-free-major-2026",
+      "type": "other",
+      "title": "AI 시대, 자유전공은 학생에게 어떤 교육 경험을 제공할 것인가?",
+      "year": "2026",
+      "status": "completed",
+      "summary": "AI를 이용해 지식과 정보, 경험을 표현하는 새로운 기호 형식을 탐구하는 수업을 제안한다. 가르침과 배움의 관계를 평면과 입체, 삼체 모형에 차례로 옮겨 보고, 같은 입체가 시선에 따라 서로 다른 문자로 읽히는 과정을 직접 살펴볼 수 있다.",
+      "subtitle": "포럼 특별 강연 · 인터랙티브 발표자료",
+      "publisher": "2026 제4회 자유전공 포럼 「AI 시대와 자유전공」",
+      "isbn": "",
+      "url": "https://climtc.github.io/projects/kangwon-free-major-forum-2026-v21.html",
+      "repository_url": "",
+      "tags": [
+        "자유전공",
+        "AI 교육",
+        "기호 형식",
+        "학습도구의 디지털 전환",
+        "차원과 시각화"
+      ]
     }
   ],
   "paper_collection": {
