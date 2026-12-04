@@ -258,6 +258,28 @@
       "year": "2026",
       "url": "https://climtc.github.io/projects/field-science-education-2026-v5.html",
       "status": "completed"
+    },
+    {
+      "id": "lecture-snu-learning-data-forum-2026",
+      "type": "presentation",
+      "title": "교육, 인공지능, 연구, 거버넌스 : 2026년의 쟁점들",
+      "event_name": "서울대학교 학습과학연구소 · 2026년 제3회 공교육 학습데이터 정책 포럼",
+      "venue": "서울대학교 사범대학 11동 315호(교수회의실)",
+      "event_date": "2026-07-08",
+      "year": "2026",
+      "url": "https://climtc.github.io/projects/snu-learning-data-forum-2026.html",
+      "status": "completed"
+    },
+    {
+      "id": "lecture-snu-learning-sciences-seminar-2026",
+      "type": "presentation",
+      "title": "AI가 ‘과학’의 방법을 바꾸는 시대, 학습‘과학’의 가능성과 기회 전망",
+      "event_name": "서울대학교 학습과학연구소·한국학습과학회 세미나 「인공지능 시대에 필요한 학습과학연구」",
+      "venue": "서울대학교 12동 401호",
+      "event_date": "2026-08-14",
+      "year": "2026",
+      "url": "https://climtc.github.io/projects/snu-learning-sciences-seminar-2026.html",
+      "status": "completed"
     }
   ],
   "paper_collection": {

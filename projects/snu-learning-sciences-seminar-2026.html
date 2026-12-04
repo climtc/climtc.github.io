@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI가 '과학'의 방법을 바꾸는 시대, 학습'과학'의 가능성과 기회 전망 — 임완철 (2026.8.14)</title>
+<style>
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css');
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:#06101f;color:#fff;overflow:hidden;
+  font-family:'Pretendard','Noto Sans KR','Apple SD Gothic Neo',-apple-system,sans-serif;
+  word-break:keep-all;-webkit-font-smoothing:antialiased}
+
+.deck{position:fixed;inset:0}
+.slide{position:absolute;inset:0;padding:6.5vh 8vw 10.5vh;opacity:0;pointer-events:none;
+  transition:opacity .45s ease;display:flex;flex-direction:column;justify-content:center;
+  background:linear-gradient(150deg,#0A1A33 0%,#14294D 60%,#0E2143 100%);overflow-y:auto}
+.slide.active{opacity:1;pointer-events:auto}
+.slide::-webkit-scrollbar{width:0;height:0}
+.slide.cover{padding-bottom:6.5vh}
+
+/* ---------- 텍스트 기본 ---------- */
+.label{color:#38BDF8;font-size:clamp(11px,1.15vw,15px);font-weight:700;letter-spacing:.16em;margin-bottom:1.6vh}
+.head{font-size:clamp(28px,4.2vw,58px);font-weight:800;line-height:1.22;letter-spacing:-.02em}
+.s5head{font-size:clamp(22px,2.9vw,40px);line-height:1.28;margin-bottom:2.4vh}
+.sub{color:#C7D2E0;font-size:clamp(14px,1.5vw,22px);line-height:1.6;margin-top:2.2vh;max-width:62ch}
+.fine{color:#9FB1C8;font-size:clamp(12px,1.16vw,17px);line-height:1.62;margin-top:2.2vh;max-width:82ch}
+.fine b{color:#E4ECF6;font-weight:700}
+.cap{position:absolute;left:8vw;right:8vw;bottom:4.2vh;color:#6E83A2;
+  font-size:clamp(9.5px,.86vw,12.5px);line-height:1.5}
+.k{color:#FF7A1A;font-weight:800}
+.kc{color:#38BDF8;font-weight:700}
+.kg{color:#E8B84B;font-weight:700}
+.quietk{color:#FFB27A}
+
+/* ---------- 표지 ---------- */
+.cover{justify-content:center}
+.cover .top{color:#38BDF8;font-size:clamp(12px,1.3vw,18px);font-weight:700;letter-spacing:.14em;margin-bottom:2.4vh}
+.cover .head{margin-bottom:2vh}
+.cover .name{margin-top:5vh;font-size:clamp(14px,1.5vw,21px);font-weight:700;color:#E4ECF6}
+.cover .meta{margin-top:.9vh;color:#8FA3BF;font-size:clamp(11px,1.1vw,16px)}
+.logo{position:absolute;top:5.5vh;right:8vw;display:flex;align-items:center;gap:12px}
+.logo b{display:block;font-size:clamp(11px,1.05vw,15px);color:#C7D2E0;letter-spacing:.04em}
+.logo small{display:block;font-size:clamp(9px,.85vw,12px);color:#6E83A2;margin-top:2px}
+
+/* ---------- 러닝헤더 ---------- */
+.runhead{position:absolute;top:3.6vh;left:8vw;right:8vw;display:flex;justify-content:space-between;
+  color:#5B7197;font-size:clamp(10px,1.05vw,14px);letter-spacing:.02em}
+
+/* ---------- 블록 ---------- */
+.blocks{display:flex;gap:1.5vw;margin-top:2.6vh;align-items:stretch}
+.block{flex:1;background:rgba(255,255,255,.04);border:1px solid rgba(120,170,240,.22);
+  border-radius:14px;padding:2.4vh 1.6vw}
+.block h4{font-size:clamp(13px,1.35vw,20px);font-weight:800;margin-bottom:1.2vh;color:#fff;line-height:1.3}
+.block p{font-size:clamp(11.5px,1.1vw,16px);line-height:1.58;color:#BCCBDD}
+.block p b{color:#fff;font-weight:700}
+.block.warm{border-color:rgba(255,122,26,.4);background:rgba(255,122,26,.06)}
+.block.warm h4{color:#FFB27A}
+.block.cool{border-color:rgba(56,189,248,.42);background:rgba(56,189,248,.06)}
+.block.cool h4{color:#7DD3FC}
+
+/* ---------- 그리드 ---------- */
+.grid6{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2vw 1.2vw;margin-top:2.4vh}
+.grid4{display:grid;grid-template-columns:repeat(2,1fr);gap:1.4vw;margin-top:2.6vh}
+.grid5{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2vw;margin-top:2.2vh}
+.cell{background:rgba(255,255,255,.04);border:1px solid rgba(120,170,240,.22);border-radius:12px;
+  padding:2vh 1.3vw;display:flex;flex-direction:column}
+.cell h5{font-size:clamp(12px,1.22vw,18px);font-weight:800;margin-bottom:.9vh;color:#fff;line-height:1.3}
+.cell span{font-size:clamp(10.5px,1.02vw,15px);line-height:1.55;color:#B4C4D8;display:block}
+.cell .big{font-size:clamp(20px,2.5vw,38px);font-weight:800;letter-spacing:-.02em;
+  line-height:1.1;margin-bottom:1vh;color:#fff}
+.cell.deep{border-color:#FF7A1A;background:rgba(255,122,26,.07)}
+.cell.deep .big,.cell.deep h5{color:#FF9E4D}
+.cell.star{border-color:#E8B84B;background:rgba(232,184,75,.08)}
+.cell.star .big,.cell.star h5{color:#F2D98A}
+.cell .lett{display:inline-block;font-size:clamp(16px,1.9vw,28px);font-weight:800;color:#38BDF8;margin-bottom:.6vh}
+.cell .src{color:#7A8DA8;font-size:clamp(9.5px,.88vw,12.5px);margin-top:auto;padding-top:1vh;line-height:1.45}
+
+/* ---------- 번호 행 ---------- */
+.rows{margin-top:2.4vh;display:flex;flex-direction:column;gap:1.15vh}
+.row{display:flex;gap:1.1vw;align-items:flex-start}
+.row .n{flex:none;min-width:2.6vw;text-align:center;color:#FF7A1A;font-weight:800;
+  font-size:clamp(12px,1.28vw,19px);padding-top:.15vh;letter-spacing:-.01em}
+.row .t{font-size:clamp(11.5px,1.16vw,17.5px);line-height:1.52;color:#DCE5F0}
+.row .t b{color:#fff;font-weight:800}
+.row .t small{display:block;color:#93A6C0;font-size:clamp(10px,.96vw,14px);margin-top:.35vh;line-height:1.5}
+.row .tag{display:inline-block;margin-left:.5vw;color:#38BDF8;font-size:clamp(9.5px,.92vw,13px);
+  border:1px solid rgba(56,189,248,.4);border-radius:999px;padding:.15vh .7vw;white-space:nowrap;font-weight:600}
+.rows.two{display:grid;grid-template-columns:1fr 1fr;gap:1.3vh 2vw}
+
+/* ---------- 질문 마스터 ---------- */
+.slide.q{align-items:center;text-align:center}
+.slide.q .label{text-align:center}
+.qtext{font-size:clamp(22px,3.35vw,48px);font-weight:800;line-height:1.36;letter-spacing:-.02em;max-width:26ch}
+.qtext.small{font-size:clamp(18px,2.5vw,36px);max-width:34ch}
+.qlead{color:#9FB1C8;font-size:clamp(13px,1.3vw,19px);line-height:1.6;margin-top:3.4vh;max-width:60ch}
+.qpair{display:flex;gap:2.2vw;margin-top:1vh;text-align:left;align-items:stretch}
+.qpair .qi{flex:1;border-top:3px solid #FF7A1A;padding-top:2vh}
+.qpair .qi:nth-child(2){border-color:#38BDF8}
+.qpair .qi .qn{font-size:clamp(13px,1.35vw,20px);font-weight:800;color:#FF7A1A;margin-bottom:1.2vh;letter-spacing:.06em}
+.qpair .qi:nth-child(2) .qn{color:#38BDF8}
+.qpair .qi p{font-size:clamp(14px,1.6vw,25px);font-weight:700;line-height:1.44;color:#fff}
+
+/* ---------- 질문 전용 슬라이드 ---------- */
+.slide.qonly{align-items:center;justify-content:center;text-align:center;padding:8vh 9vw;
+  background:linear-gradient(150deg,#081730 0%,#102341 58%,#0A1B36 100%)}
+.qonly .qbig{font-size:clamp(26px,4vw,62px);font-weight:800;line-height:1.34;
+  letter-spacing:-.025em;max-width:23ch}
+.qonly .qbig.wide{max-width:34ch;font-size:clamp(20px,2.9vw,44px);line-height:1.42}
+.qonly .qsecond{margin-top:3.6vh;font-size:clamp(16px,2.05vw,32px);font-weight:700;
+  color:#FFB27A;line-height:1.42;max-width:28ch}
+
+
+.qonly .qdia,.slide.qdia{align-items:stretch}
+.qdia .qsplit{display:flex;align-items:center;gap:3.4vw;width:100%;flex:1}
+.qdia .qside{flex:1;display:flex;align-items:center;justify-content:flex-start;text-align:left}
+.qdia .qside .qbig{max-width:14ch}
+.qdia .qdiagram{flex:0 0 42%;max-width:42%}
+.qdia .qdiagram svg{width:100%;height:auto;max-height:74vh}
+@media(max-width:900px){.qdia .qsplit{flex-direction:column}.qdia .qdiagram{flex:1 1 auto;max-width:72%}.qdia .qside{justify-content:center;text-align:center}}
+
+
+.kwlist{display:flex;flex-wrap:wrap;gap:1.15vh 1.1vw;margin-top:1.6vh}
+.kw{border:1px solid rgba(120,170,240,.35);border-radius:999px;padding:.9vh 1.35vw;
+  font-size:clamp(11px,1.22vw,18px);font-weight:700;color:#E7EEF8;background:rgba(255,255,255,.05);
+  line-height:1.35;white-space:nowrap}
+.block.warm .kw{border-color:rgba(255,122,26,.5);color:#FFC79B}
+.block.cool .kw{border-color:rgba(56,189,248,.5);color:#A8DDF9}
+.twocyc{display:flex;align-items:center;gap:1.6vw;margin-top:1.4vh}
+.twocyc .cycbox{flex:1;display:flex;flex-direction:column;align-items:center}
+.twocyc .cycdia{width:100%;max-width:34vw}
+.twocyc .cycdia svg{width:100%;height:auto;max-height:62vh}
+.twocyc .cyccap{margin-top:.6vh;color:#9FB1C8;font-size:clamp(11px,1.15vw,17px);font-weight:700;letter-spacing:.04em}
+.twocyc .cycarrow{flex:0 0 auto;color:#FF7A1A;font-size:clamp(20px,2.6vw,42px);font-weight:800}
+.qdia .qside.wide .qbig{max-width:22ch;font-size:clamp(20px,2.75vw,44px)}
+.rows.qlist{gap:1.85vh;margin-top:3vh}
+.rows.qlist .row{align-items:flex-start;border-left:2px solid rgba(56,189,248,.28);padding-left:1.1vw}
+.rows.qlist .n{color:#38BDF8;min-width:2.8vw;font-size:clamp(12px,1.32vw,20px);padding-top:.1vh}
+.rows.qlist .t{font-size:clamp(13px,1.55vw,25px);line-height:1.48;color:#E4ECF6}
+.rows.qlist .t b{color:#fff;font-weight:800}
+@media(max-width:900px){.twocyc{flex-direction:column}.twocyc .cycdia{max-width:70%}.twocyc .cycarrow{transform:rotate(90deg)}}
+
+
+.quotebox{font-style:italic;color:#E8B84B;font-size:clamp(14px,1.72vw,28px);line-height:1.5;
+  margin-bottom:3.6vh;max-width:36ch;opacity:.95}
+.presenter{margin-top:5.4vh;color:#8FA3BF;font-size:clamp(11px,1.12vw,17px);line-height:1.75}
+.presenter b{display:inline-block;color:#E4ECF6;font-size:1.28em;font-weight:800;margin-bottom:.4vh}
+.presenter .pmeta{display:inline-block;margin-top:.9vh;color:#6E83A2;font-size:.92em}
+.slide.last .qbig{font-size:clamp(19px,2.55vw,40px)}
+
+
+.slide.q .qlead.big{font-size:clamp(16px,2.05vw,32px);color:#C7D2E0;font-weight:600;
+  margin-top:4vh;max-width:44ch;line-height:1.45}
+.slide.q .qlead.big b{color:#FF7A1A;font-weight:800}
+.subq{color:#C7D2E0;font-size:clamp(13px,1.5vw,23px);font-weight:700;line-height:1.4;margin-bottom:.4vh}
+.twocyc.sm{gap:2.6vw;margin-top:.8vh}
+.twocyc.sm .cycdia{max-width:23vw}
+.twocyc.sm .cycdia svg{max-height:44vh}
+.twocyc.sm .cyccap{font-size:clamp(10px,1.05vw,15px)}
+.twocyc.sm .cycarrow{font-size:clamp(16px,2.1vw,34px)}
+
+/* ---------- 개념 정의 박스 ---------- */
+.termbox{margin-top:2.4vh;border-left:4px solid #E8B84B;background:rgba(232,184,75,.07);
+  border-radius:0 12px 12px 0;padding:2.2vh 1.8vw;max-width:92ch}
+.termbox .def{font-size:clamp(12.5px,1.28vw,19px);line-height:1.62;color:#F2E6C4}
+.termbox .def b{color:#fff}
+.termbox.blue{border-color:#38BDF8;background:rgba(56,189,248,.07)}
+.termbox.blue .def{color:#CFE6F7}
+
+/* ---------- 진행 인디케이터 ---------- */
+.cystrip{display:flex;align-items:center;gap:.6vw;margin-top:4vh;flex-wrap:wrap}
+.cystrip .st{border:1px solid rgba(120,170,240,.32);border-radius:999px;padding:.55vh 1.15vw;
+  color:#8FA3BF;font-size:clamp(10px,1vw,14px);font-weight:700;letter-spacing:.06em}
+.cystrip .st.on{background:#FF7A1A;border-color:#FF7A1A;color:#06101f}
+.cystrip .ar{color:#4E6485;font-size:clamp(10px,1vw,14px)}
+
+/* ---------- 계보 흐름 (5단) ---------- */
+.flow5{display:flex;gap:.9vw;margin-top:2.4vh;align-items:stretch}
+.fstep{flex:1;border-top:3px solid #38BDF8;padding-top:1.5vh}
+.fstep:nth-child(2){border-color:#3B82F6}
+.fstep:nth-child(3){border-color:#8B5CF6}
+.fstep:nth-child(4){border-color:#FF7A1A}
+.fstep:nth-child(5){border-color:#E8B84B}
+.fstep h6{font-size:clamp(11px,1.1vw,16px);font-weight:800;color:#fff;margin-bottom:.8vh;line-height:1.3}
+.fstep p{font-size:clamp(10px,.97vw,14px);line-height:1.5;color:#A7B8CE}
+.fstep p em{color:#DCE5F0;font-style:normal;font-weight:600}
+
+/* ---------- 사슬 (6고리) ---------- */
+.chain{margin-top:2.2vh;display:flex;flex-direction:column;gap:.85vh}
+.clink{display:grid;grid-template-columns:2.4vw 1fr 1.6vw 1fr;align-items:center;gap:.8vw;
+  background:rgba(255,255,255,.03);border:1px solid rgba(120,170,240,.16);border-radius:10px;
+  padding:1.15vh 1.1vw}
+.clink .cn{color:#FF7A1A;font-weight:800;font-size:clamp(11px,1.1vw,16px);text-align:center}
+.clink .cl{font-size:clamp(11px,1.08vw,16px);line-height:1.42;color:#E4ECF6;font-weight:600}
+.clink .cx{color:#FF5A5A;font-size:clamp(13px,1.3vw,19px);text-align:center;font-weight:800}
+.clink .cr{font-size:clamp(9.8px,.95vw,13.5px);line-height:1.42;color:#8FA3BF}
+.clink .cr b{color:#7DD3FC;font-weight:700}
+
+/* ---------- 좌우 대비 ---------- */
+.vs{display:flex;gap:2vw;margin-top:2.4vh;align-items:stretch}
+.vscol{flex:1;border-radius:14px;padding:2.2vh 1.5vw;border:1px solid rgba(120,170,240,.22);
+  background:rgba(255,255,255,.035)}
+.vscol.a{border-color:rgba(56,189,248,.42);background:rgba(56,189,248,.06)}
+.vscol.b{border-color:rgba(255,122,26,.4);background:rgba(255,122,26,.06)}
+.vscol h4{font-size:clamp(12px,1.28vw,19px);font-weight:800;margin-bottom:1.4vh;letter-spacing:.02em}
+.vscol.a h4{color:#7DD3FC}
+.vscol.b h4{color:#FFB27A}
+.vscol .it{font-size:clamp(11px,1.06vw,15.5px);line-height:1.5;color:#C3D1E2;
+  padding:.55vh 0 .55vh 1.1vw;border-left:2px solid rgba(120,170,240,.25);margin-bottom:.5vh}
+.vscol.b .it{border-left-color:rgba(255,122,26,.4)}
+.vscol p{font-size:clamp(11.5px,1.1vw,16.5px);line-height:1.56;color:#C3D1E2}
+.vscol p b{color:#fff}
+
+/* ---------- 2열 목록 ---------- */
+.cols{display:flex;gap:2.6vw;margin-top:2.6vh}
+.col{flex:1}
+.col h4{font-size:clamp(12px,1.24vw,18px);font-weight:800;color:#38BDF8;margin-bottom:1.4vh;
+  letter-spacing:.05em;border-bottom:1px solid rgba(56,189,248,.28);padding-bottom:.8vh}
+.col.c2 h4{color:#E8B84B;border-bottom-color:rgba(232,184,75,.28)}
+.blist .it{font-size:clamp(10px,.98vw,14px);line-height:1.62;color:#AFC0D5;padding:.18vh 0}
+
+/* ---------- 3층위 스트립 ---------- */
+.layer3{display:flex;gap:1.4vw;margin-top:3vh}
+.ly{flex:1;border-top:2px solid rgba(120,170,240,.4);padding-top:1.4vh}
+.ly:nth-child(2){border-color:#FF7A1A}
+.ly:nth-child(3){border-color:#E8B84B}
+.ly b{display:block;font-size:clamp(11px,1.06vw,15px);color:#fff;margin-bottom:.6vh}
+.ly span{font-size:clamp(10px,.94vw,13.5px);line-height:1.5;color:#9FB1C8}
+
+
+/* ---------- 반입: 사이클 도식(과학교육학회 슬라이드) ---------- */
+.split7{display:flex;gap:2.4vw;align-items:center;margin-top:2.2vh}
+.split7 .dia{flex:0 0 44%;max-width:44%}
+.split7 .dia svg{width:100%;height:auto}
+.split7 .cases{flex:1;display:flex;flex-direction:column;gap:1.15vh}
+.chip{background:rgba(255,255,255,.05);border:1px solid rgba(120,170,240,.28);border-radius:999px;
+  padding:.9vh 1.3vw;font-size:clamp(12px,1.35vw,19px);font-weight:600;color:#E7EEF8;
+  width:100%;display:flex;justify-content:flex-start;gap:.5vw}
+.chip .dom{color:#38BDF8;font-weight:700}
+.chip.more{border-color:#FF7A1A;color:#FF7A1A;font-weight:800;letter-spacing:.12em}
+.cyc .nlab{font-weight:800;fill:#fff}
+.cyc .ctr{fill:#FF7A1A;font-weight:800}
+.cyc .ctr2{fill:#9FB1C8;font-weight:500}
+@media(max-width:900px){.split7{flex-direction:column}.split7 .dia{flex:1 1 auto;max-width:70%}}
+
+/* ---------- 크롬 ---------- */
+.bar{position:fixed;left:0;bottom:0;height:4px;background:#FF7A1A;width:0;transition:width .45s ease;z-index:10}
+.pg{position:fixed;right:2.5vw;bottom:2.4vh;color:#6E83A2;font-size:13px;z-index:10}
+.hint{position:fixed;left:2.5vw;bottom:2.4vh;color:#46597a;font-size:12px;z-index:10}
+
+@media(max-width:900px){
+  .blocks,.vs,.flow5,.cols,.qpair,.layer3{flex-direction:column}
+  .grid6,.grid5{grid-template-columns:1fr}
+  .grid4{grid-template-columns:1fr}
+  .rows.two{grid-template-columns:1fr}
+  .clink{grid-template-columns:2.4vw 1fr;gap:.4vw}
+  .clink .cx{display:none}
+}
+@media print{.slide{position:relative;opacity:1;page-break-after:always;height:100vh}}
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+<section class="slide cover active">
+  <div class="logo">
+    <svg width="54" height="34" viewBox="0 0 54 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="9" y1="10" x2="27" y2="24" stroke="#2C4A73" stroke-width="1.4"/>
+      <line x1="27" y1="24" x2="45" y2="10" stroke="#2C4A73" stroke-width="1.4"/>
+      <line x1="9" y1="10" x2="45" y2="10" stroke="#2C4A73" stroke-width="1.4"/>
+      <circle cx="9" cy="10" r="5" fill="#38BDF8"/>
+      <circle cx="45" cy="10" r="5" fill="#E8B84B"/>
+      <circle cx="27" cy="24" r="6" fill="#FF7A1A"/>
+    </svg>
+    <div><b>학습과학연구소 학술대회</b><small>AIED &amp; EDM &amp; L@S 트렌드 2026</small></div>
+  </div>
+  <div class="top">AIED &amp; EDM &amp; L@S 트렌드 2026 · 인공지능 시대에 필요한 학습과학연구</div>
+  <div class="head">AI가 ‘과학’의 방법을 바꾸는 시대,<br><span class="k">학습‘과학’의 가능성과 기회 전망</span></div>
+  <div class="sub">국가수준 인지인프라를 학습과학의 연구환경으로 — 학습데이터와 학습자용 대시보드를 사례로</div>
+  <div class="name">임완철 (경상국립대학교 · 국가인공지능전략위원회 교육인재분과 위원)</div>
+  <div class="meta">2026. 8. 14.(금) 14:10–15:00 · 서울대학교 12동 401호 · 온라인 줌(ZOOM)</div>
+  <div class="meta">주최 학습과학연구소 · 한국학습과학학회 &nbsp;|&nbsp; 후원 한국연구재단</div>
+</section>
+
+
+<section class="slide qonly">
+  <div class="runhead"><span>Ⅰ-1 · 질문 · 학습데이터</span><span>학습과학연구소 학술대회 · 2026</span></div>
+  <div class="qbig">학습분석 결과를 <span class="k">학생 본인에게 되돌려주면</span><br>무슨 일이 일어날까요?</div>
+</section>
+
+
+<section class="slide qonly">
+  <div class="runhead"><span>Ⅰ-2 · 질문 · 인지인프라</span><span>학습과학연구소 학술대회 · 2026</span></div>
+  <div class="qbig">인공지능이 <span class="k">인지인프라가 된 이후</span>의<br>국가수준 교육체제는 어떤 모습일까요?</div>
+</section>
+
+
+<section class="slide qonly">
+  <div class="runhead"><span>Ⅰ-3 · 질문 · 과학의 방법</span><span>학습과학연구소 학술대회 · 2026</span></div>
+  <div class="qbig">AI가 ‘과학’의 <span class="k">방법을 바꾸는 시대</span>,<br>학습‘과학’의 가능성과 기회는?</div>
+</section>
+
+
+<section class="slide">
+    <div class="runhead"><span>Ⅱ-1 · AI for Science → Agentic Science</span><span>학습과학연구소 학술대회 · 2026</span></div>
+    <div class="label">Ⅱ-1 · AI for Science → Agentic Science</div>
+    <div class="head s5head" style="font-size:clamp(17px,2vw,28px);line-height:1.15;margin-bottom:0">이제 인공지능이 <span class="k">과학탐구의 사이클</span>을 스스로 돈다 - 어느 한 분야의 일이 아니다</div>
+    <div class="split7">
+      <div class="dia">
+      <svg class="cyc" viewBox="0 0 620 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AI가 도는 사이클">
+        <defs>
+          <marker id="q1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#38BDF8"/></marker>
+          <marker id="q2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3B82F6"/></marker>
+          <marker id="q3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#FF7A1A"/></marker>
+          <marker id="q4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E8B84B"/></marker>
+        </defs>
+        <circle cx="300" cy="300" r="150" fill="none" stroke="rgba(120,170,240,.16)" stroke-width="30"/>
+        <path d="M 342,156 A 150,150 0 0 1 444,258" fill="none" stroke="#38BDF8" stroke-width="6" marker-end="url(#q1)"/>
+        <path d="M 444,342 A 150,150 0 0 1 342,444" fill="none" stroke="#3B82F6" stroke-width="6" marker-end="url(#q2)"/>
+        <path d="M 258,444 A 150,150 0 0 1 156,342" fill="none" stroke="#FF7A1A" stroke-width="6" marker-end="url(#q3)"/>
+        <path d="M 156,258 A 150,150 0 0 1 258,156" fill="none" stroke="#E8B84B" stroke-width="6" marker-end="url(#q4)"/>
+        <circle cx="300" cy="150" r="30" fill="#0E2143" stroke="#38BDF8" stroke-width="3.2"/><text x="300" y="160" text-anchor="middle" class="nlab" font-size="24">1</text>
+        <circle cx="450" cy="300" r="30" fill="#0E2143" stroke="#3B82F6" stroke-width="3.2"/><text x="450" y="310" text-anchor="middle" class="nlab" font-size="24">2</text>
+        <circle cx="300" cy="450" r="30" fill="#0E2143" stroke="#FF7A1A" stroke-width="3.2"/><text x="300" y="460" text-anchor="middle" class="nlab" font-size="24">3</text>
+        <circle cx="150" cy="300" r="30" fill="#0E2143" stroke="#E8B84B" stroke-width="3.2"/><text x="150" y="310" text-anchor="middle" class="nlab" font-size="24">4</text>
+        <text x="300" y="106" text-anchor="middle" class="nlab" font-size="24">이해·분석</text>
+        <text x="494" y="308" text-anchor="start" class="nlab" font-size="24">질문</text>
+        <text x="300" y="510" text-anchor="middle" class="nlab" font-size="24">방법·데이터</text>
+        <text x="106" y="308" text-anchor="end" class="nlab" font-size="24">검증·갱신</text>
+        <text x="300" y="294" text-anchor="middle" class="ctr" font-size="52">↺</text>
+        <text x="300" y="334" text-anchor="middle" class="ctr2" font-size="21">AI가 돈다</text>
+      </svg>
+      </div>
+      <div class="cases">
+        <span class="chip"><span class="dom">수학</span> · Aletheia</span>
+        <span class="chip"><span class="dom">수학</span> · AI 형식증명 탐색</span>
+        <span class="chip"><span class="dom">물리</span> · 자율 실험 에이전트</span>
+        <span class="chip"><span class="dom">생의학</span> · Co-Scientist</span>
+        <span class="chip"><span class="dom">생의학</span> · in silico 팀 과학</span>
+        <span class="chip"><span class="dom">범분야</span> · Embodied Science</span>
+        <span class="chip more">· · · · · ·</span>
+      </div>
+    </div>
+</section>
+
+
+<section class="slide">
+  <div class="runhead"><span>Ⅱ-2 · 국가수준 정책 사례</span><span>학습과학연구소 학술대회 · 2026</span></div>
+  <div class="label">Ⅱ-2 · 국가수준 정책 사례</div>
+  <div class="head s5head">26년, 그 사이클을 <span class="k">국가가 사업으로 만들고 있습니다</span></div>
+  <div class="blocks">
+    <div class="block warm"><h4>대한민국 · K-문샷</h4>
+      <div class="kwlist"><span class="kw">8대 분야 12대 국가 미션</span><span class="kw">자율형 AI 과학자</span><span class="kw">산학연 결집</span><span class="kw">PD 책임운영</span><span class="kw">연구생산성 2배</span></div>
+    </div>
+    <div class="block cool"><h4>미국 · Genesis Mission</h4>
+      <div class="kwlist"><span class="kw">26개 국가 과제</span><span class="kw">국립연구소 네트워크</span><span class="kw">AI-ready 데이터</span><span class="kw">국제 파트너십</span><span class="kw">속도보다 신뢰</span></div>
+    </div>
+  </div>
+  <div class="termbox"><div class="def">두 나라 모두 AI를 개별 도구가 아니라 <b>국가 연구운영체계</b>로 제도화하고 있습니다.</div></div>
+</section>
+
+
+<section class="slide qonly">
+  <div class="runhead"><span>Ⅲ-1 · 질문 · 연구환경</span><span>학습과학연구소 학술대회 · 2026</span></div>
+  <div class="qbig">국가수준 인지인프라를<br><span class="k">학습과학의 연구환경</span>으로 설계할 수 있을까요?</div>
+</section>
+
+
+<section class="slide qonly">
+  <div class="runhead"><span>Ⅲ-2 · 인지인프라 구축의 시작</span><span>학습과학연구소 학술대회 · 2026</span></div>
+  <div class="qbig wide">26년, <span class="kc">‘전국민 AI역량강화’</span>, <span class="kc">‘모두의 AI’</span>, <span class="kc">‘모두의 AI 배움터’</span>, <span class="kc">‘모두의 AI 실험실’</span> 등의 이름으로<br><span class="k">국가수준 인지인프라</span>가 구축되기 시작했습니다.</div>
+</section>
+
+
+<section class="slide q">
+  <div class="runhead"><span>Ⅲ-3 · 질문 · 설계 요소</span><span>학습과학연구소 학술대회 · 2026</span></div>
+  <div class="qtext small">인지인프라가 <span class="k">어떤 요소를 포함한 상태로</span> 설계되어야, 그 위에서 발생하는 활동과 현상이 <span class="kc">학습과학의 대상</span>이 될 수 있을까요?</div>
+  <div class="qlead big"><b>AI Native Campus @SNU</b> 는 어떤 요소가 포함되었을까요?</div>
+</section>
+
+
+<section class="slide qonly qdia">
+  <div class="runhead"><span>Ⅳ-1 · 질문 · DBR</span><span>학습과학연구소 학술대회 · 2026</span></div>
+  <div class="qsplit">
+    <div class="qside wide"><div class="qbig"><span class="kc">연구를 위한 설계</span>와 <span class="kg">처방을 위한 설계</span>의 경계가 모호한,<br><span class="k">DBR</span>이면 될까요?</div></div>
+    <div class="qdiagram">
+      <svg class="cyc" viewBox="0 0 620 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="DBR의 사이클">
+        <defs>
+          <marker id="d1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#38BDF8"/></marker>
+          <marker id="d2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3B82F6"/></marker>
+          <marker id="d3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#FF7A1A"/></marker>
+          <marker id="d4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E8B84B"/></marker>
+        </defs>
+        <circle cx="300" cy="300" r="150" fill="none" stroke="rgba(120,170,240,.16)" stroke-width="30"/>
+        <path d="M 342,156 A 150,150 0 0 1 444,258" fill="none" stroke="#38BDF8" stroke-width="6" marker-end="url(#d1)"/>
+        <path d="M 444,342 A 150,150 0 0 1 342,444" fill="none" stroke="#3B82F6" stroke-width="6" marker-end="url(#d2)"/>
+        <path d="M 258,444 A 150,150 0 0 1 156,342" fill="none" stroke="#FF7A1A" stroke-width="6" marker-end="url(#d3)"/>
+        <path d="M 156,258 A 150,150 0 0 1 258,156" fill="none" stroke="#E8B84B" stroke-width="6" marker-end="url(#d4)"/>
+        <circle cx="300" cy="150" r="30" fill="#0E2143" stroke="#38BDF8" stroke-width="3.2"/><text x="300" y="160" text-anchor="middle" class="nlab" font-size="24">1</text>
+        <circle cx="450" cy="300" r="30" fill="#0E2143" stroke="#3B82F6" stroke-width="3.2"/><text x="450" y="310" text-anchor="middle" class="nlab" font-size="24">2</text>
+        <circle cx="300" cy="450" r="30" fill="#0E2143" stroke="#FF7A1A" stroke-width="3.2"/><text x="300" y="460" text-anchor="middle" class="nlab" font-size="24">3</text>
+        <circle cx="150" cy="300" r="30" fill="#0E2143" stroke="#E8B84B" stroke-width="3.2"/><text x="150" y="310" text-anchor="middle" class="nlab" font-size="24">4</text>
+        <text x="300" y="106" text-anchor="middle" class="nlab" font-size="24">이론 · 설계 추측</text>
+        <text x="494" y="308" text-anchor="start" class="nlab" font-size="24">프로토타입</text>
+        <text x="300" y="510" text-anchor="middle" class="nlab" font-size="24">현장 실행 · 관찰</text>
+        <text x="106" y="308" text-anchor="end" class="nlab" font-size="24">성찰 · 이론 수정</text>
+        <text x="300" y="294" text-anchor="middle" class="ctr" font-size="52">↺</text>
+        <text x="300" y="334" text-anchor="middle" class="ctr2" font-size="21">사람이 돈다</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+
+<section class="slide">
+  <div class="runhead"><span>Ⅳ-2 · 학습과학의 사이클</span><span>학습과학연구소 학술대회 · 2026</span></div>
+  <div class="head s5head" style="font-size:clamp(20px,2.6vw,40px);line-height:1.28;margin-bottom:1.2vh">앞으로, 인공지능이, <span class="k">처방과 설계의 반복을 자동화</span>하며,<br>학습과학의 사이클을 스스로 돌게 될까요?</div>
+  <div class="subq">대시보드에 표시되는 학습분석 결과는 <span class="kc">학생맞춤형으로 자동화</span>될까요?</div>
+  <div class="twocyc sm">
+    <div class="cycbox"><div class="cycdia"><svg class="cyc" viewBox="0 0 620 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="과학탐구 사이클">
+        <defs>
+          <marker id="sc1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#38BDF8"/></marker>
+          <marker id="sc2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3B82F6"/></marker>
+          <marker id="sc3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#FF7A1A"/></marker>
+          <marker id="sc4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E8B84B"/></marker>
+        </defs>
+        <circle cx="300" cy="300" r="150" fill="none" stroke="rgba(120,170,240,.16)" stroke-width="30"/>
+        <path d="M 342,156 A 150,150 0 0 1 444,258" fill="none" stroke="#38BDF8" stroke-width="6" marker-end="url(#sc1)"/>
+        <path d="M 444,342 A 150,150 0 0 1 342,444" fill="none" stroke="#3B82F6" stroke-width="6" marker-end="url(#sc2)"/>
+        <path d="M 258,444 A 150,150 0 0 1 156,342" fill="none" stroke="#FF7A1A" stroke-width="6" marker-end="url(#sc3)"/>
+        <path d="M 156,258 A 150,150 0 0 1 258,156" fill="none" stroke="#E8B84B" stroke-width="6" marker-end="url(#sc4)"/>
+        <circle cx="300" cy="150" r="30" fill="#0E2143" stroke="#38BDF8" stroke-width="3.2"/><text x="300" y="160" text-anchor="middle" class="nlab" font-size="24">1</text>
+        <circle cx="450" cy="300" r="30" fill="#0E2143" stroke="#3B82F6" stroke-width="3.2"/><text x="450" y="310" text-anchor="middle" class="nlab" font-size="24">2</text>
+        <circle cx="300" cy="450" r="30" fill="#0E2143" stroke="#FF7A1A" stroke-width="3.2"/><text x="300" y="460" text-anchor="middle" class="nlab" font-size="24">3</text>
+        <circle cx="150" cy="300" r="30" fill="#0E2143" stroke="#E8B84B" stroke-width="3.2"/><text x="150" y="310" text-anchor="middle" class="nlab" font-size="24">4</text>
+        <text x="300" y="106" text-anchor="middle" class="nlab" font-size="24">이해·분석</text>
+        <text x="494" y="308" text-anchor="start" class="nlab" font-size="24">질문</text>
+        <text x="300" y="510" text-anchor="middle" class="nlab" font-size="24">방법·데이터</text>
+        <text x="106" y="308" text-anchor="end" class="nlab" font-size="24">검증·갱신</text>
+        <text x="300" y="294" text-anchor="middle" class="ctr" font-size="52">↺</text>
+        <text x="300" y="334" text-anchor="middle" class="ctr2" font-size="21">AI가 돈다</text>
+      </svg></div><div class="cyccap">과학탐구의 사이클</div></div>
+    <div class="cycarrow">→</div>
+    <div class="cycbox"><div class="cycdia"><svg class="cyc" viewBox="0 0 620 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="DBR 사이클">
+        <defs>
+          <marker id="db1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#38BDF8"/></marker>
+          <marker id="db2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3B82F6"/></marker>
+          <marker id="db3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#FF7A1A"/></marker>
+          <marker id="db4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E8B84B"/></marker>
+        </defs>
+        <circle cx="300" cy="300" r="150" fill="none" stroke="rgba(120,170,240,.16)" stroke-width="30"/>
+        <path d="M 342,156 A 150,150 0 0 1 444,258" fill="none" stroke="#38BDF8" stroke-width="6" marker-end="url(#db1)"/>
+        <path d="M 444,342 A 150,150 0 0 1 342,444" fill="none" stroke="#3B82F6" stroke-width="6" marker-end="url(#db2)"/>
+        <path d="M 258,444 A 150,150 0 0 1 156,342" fill="none" stroke="#FF7A1A" stroke-width="6" marker-end="url(#db3)"/>
+        <path d="M 156,258 A 150,150 0 0 1 258,156" fill="none" stroke="#E8B84B" stroke-width="6" marker-end="url(#db4)"/>
+        <circle cx="300" cy="150" r="30" fill="#0E2143" stroke="#38BDF8" stroke-width="3.2"/><text x="300" y="160" text-anchor="middle" class="nlab" font-size="24">1</text>
+        <circle cx="450" cy="300" r="30" fill="#0E2143" stroke="#3B82F6" stroke-width="3.2"/><text x="450" y="310" text-anchor="middle" class="nlab" font-size="24">2</text>
+        <circle cx="300" cy="450" r="30" fill="#0E2143" stroke="#FF7A1A" stroke-width="3.2"/><text x="300" y="460" text-anchor="middle" class="nlab" font-size="24">3</text>
+        <circle cx="150" cy="300" r="30" fill="#0E2143" stroke="#E8B84B" stroke-width="3.2"/><text x="150" y="310" text-anchor="middle" class="nlab" font-size="24">4</text>
+        <text x="300" y="106" text-anchor="middle" class="nlab" font-size="24">이론 · 설계 추측</text>
+        <text x="494" y="308" text-anchor="start" class="nlab" font-size="24">프로토타입</text>
+        <text x="300" y="510" text-anchor="middle" class="nlab" font-size="24">현장 실행 · 관찰</text>
+        <text x="106" y="308" text-anchor="end" class="nlab" font-size="24">성찰 · 이론 수정</text>
+        <text x="300" y="294" text-anchor="middle" class="ctr" font-size="52">↺</text>
+        <text x="300" y="334" text-anchor="middle" class="ctr2" font-size="21">사람이 돈다</text>
+      </svg></div><div class="cyccap">DBR의 사이클</div></div>
+  </div>
+</section>
+
+
+<section class="slide qonly">
+  <div class="runhead"><span>Ⅳ-3 · 제안</span><span>학습과학연구소 학술대회 · 2026</span></div>
+  <div class="qbig wide">가르치고 배우는 행위를 위한,<br><span class="k">국가 수준 인지인프라를 설계합시다.</span></div>
+  <div class="qsecond">IRB, 연구윤리, 개인정보보호, 정보주권, 포함과 베제의 윤리, AGI가 인지인프라가 된 이후의 교과서／교육과정／교육체제 …. 해야할 일이 너무 많습니다.</div>
+</section>
+
+
+<section class="slide">
+  <div class="runhead"><span>Ⅴ-1 · 학생에게서 일어나는 일</span><span>학습과학연구소 학술대회 · 2026</span></div>
+  <div class="head s5head">본인의 학습 분석 결과를 대시보드에서 만난 학생들에게서<br><span class="k">어떤 현상이 발생할까요?</span></div>
+  <div class="rows qlist">
+    <div class="row"><span class="n">01</span><span class="t"><b>그래프</b>(등등의 기호들)를 <b>이해하지 못하는 학생</b>에게, 그래프로 결과를 <b>시각화</b>해도 될까?</span></div>
+    <div class="row"><span class="n">02</span><span class="t">그 정보가 <b>왜 그렇게 해석되어</b> 나에게 표시되었는지 해명 없이 그곳에 표시해도 될까?</span></div>
+    <div class="row"><span class="n">03</span><span class="t">그렇게 <b>그런 것들과 비교한 결과</b>를, <b>그런 식으로</b> 학생에게 보여줘도 되는가?</span></div>
+    <div class="row"><span class="n">04</span><span class="t">자기조절능력을 길러 주겠다면서, <b>이미 자기조절을 잘하는 학생만</b> 쓸 수 있는 화면이어도 될까?</span></div>
+    <div class="row"><span class="n">05</span><span class="t">대시보드의 학습분석 결과가 불안과 낙인을 만들었을 때, 그것을 <b>판단하고 멈출 규칙</b>을 배치할 위치(화면과 절차에서의 위치 모두)는 어디일까?</span></div>
+    <div class="row"><span class="n">06</span><span class="t"><b>기능이 구현되었다</b>는 검수가, <b>교육적으로 작동한다</b>는 증거를 대신해도 될까?</span></div>
+    <div class="row"><span class="n">07</span><span class="t">“이 지표는 나를 대표하지 않는다”고 말하는 학생에게 보장되는 <b>Human In The Loop</b>의 자리는 어디에 있나?</span></div>
+  </div>
+</section>
+
+
+<section class="slide qonly last">
+  <div class="runhead"><span>Ⅴ-2 · 맺는 질문</span><span>학습과학연구소 학술대회 · 2026</span></div>
+  <div class="quotebox">“Data-driven이 나에게 좋은 것처럼<br>학생에게도 좋을 것이다”</div>
+  <div class="qbig wide">“본인의 학습분석 결과를 그 학생에게 되돌려주는 건, 그 학생을 돕는 일이다”<br>라고 <span class="k">판단하는 사람들</span>은 어떤 사람들인가?</div>
+  <div class="presenter"><b>임완철</b><br>경상국립대학교 · 국가인공지능전략위원회 교육인재분과 위원<br>climtc@gnu.ac.kr<br><span class="pmeta">2026. 8. 14.(금) · 서울대학교 12동 401호 · 온라인 줌(ZOOM)</span></div>
+</section>
+
+
+</div>
+
+
+<div class="bar" id="bar"></div>
+<div class="pg" id="pg"></div>
+<div class="hint">← → 또는 클릭으로 이동 · F 전체화면</div>
+
+<script>
+const slides=[...document.querySelectorAll('.slide')];let i=0;
+function show(n){i=Math.max(0,Math.min(slides.length-1,n));
+  slides.forEach((s,k)=>s.classList.toggle('active',k===i));
+  document.getElementById('bar').style.width=((i+1)/slides.length*100)+'%';
+  document.getElementById('pg').textContent=(i+1)+' / '+slides.length;}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){show(i+1);e.preventDefault();}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){show(i-1);}
+  else if(e.key==='Home'){show(0);}else if(e.key==='End'){show(slides.length-1);}
+  else if(e.key==='f'||e.key==='F'){if(!document.fullscreenElement)document.documentElement.requestFullscreen();else document.exitFullscreen();}});
+document.getElementById('deck').addEventListener('click',e=>{
+  const x=e.clientX/window.innerWidth;show(x<0.25?i-1:i+1);});
+let tx=null;
+addEventListener('touchstart',e=>tx=e.changedTouches[0].clientX,{passive:true});
+addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)show(i+(d<0?1:-1));tx=null;},{passive:true});
+show(0);
+</script>
+</body>
+</html>
