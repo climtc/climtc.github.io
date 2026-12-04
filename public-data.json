@@ -219,10 +219,22 @@
       "id": "lecture-kangwon-free-major-2026",
       "type": "presentation",
       "title": "AI 시대, 자유전공은 학생에게 어떤 교육 경험을 제공할 것인가?",
+      "event_name": "2026 제4회 자유전공 포럼 「AI 시대와 자유전공」",
       "venue": "강원대학교 춘천캠퍼스 60주년기념관 1층 국제회의실",
       "event_date": "2026-12-04",
       "year": "2026",
       "url": "https://climtc.github.io/projects/kangwon-free-major-forum-2026-v21.html",
+      "status": "completed"
+    },
+    {
+      "id": "lecture-jeju-higher-education-2026",
+      "type": "presentation",
+      "title": "중앙정부 정책과 연계한 지역 인재양성 전략",
+      "event_name": "2026 글로벌 고등교육 혁신 포럼",
+      "venue": "쉐라톤 제주 호텔 쉐라톤볼룸(2층)",
+      "event_date": "2026-11-30",
+      "year": "2026",
+      "url": "https://climtc.github.io/projects/jeju-higher-education-forum-2026-v37.html",
       "status": "completed"
     }
   ],
