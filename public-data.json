@@ -247,6 +247,17 @@
       "year": "2026",
       "url": "https://climtc.github.io/projects/gyeongnam-master-teachers-2026-v12.html",
       "status": "completed"
+    },
+    {
+      "id": "lecture-field-science-education-2026",
+      "type": "presentation",
+      "title": "교육과정에 데이터를 담는 방법 — 문서 형식의 한계와 교육과정 시스템 제안",
+      "event_name": "제20회 한국현장과학교육학회 연례학술대회 · 심포지엄 4 「미래세대 과학교육 정책과 함의」",
+      "venue": "서울대학교 시흥캠퍼스 교육연구동 화학실(315호)",
+      "event_date": "2026-10-17",
+      "year": "2026",
+      "url": "https://climtc.github.io/projects/field-science-education-2026-v5.html",
+      "status": "completed"
     }
   ],
   "paper_collection": {
