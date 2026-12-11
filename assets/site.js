@@ -10,7 +10,106 @@
   });
   const search = document.getElementById("public-search");
   const items = [...document.querySelectorAll(".searchable")];
+  function setupLectureView(panel, view) {
+    const pair = view.querySelector(".lecture-pair");
+    const split = pair.querySelector(".lecture-split");
+    const full = view.querySelector(".pair-full");
+    const reset = view.querySelector(".split-reset");
+    const portrait = matchMedia("(orientation: portrait)");
+    let share = 50;
+    function setShare(value) {
+      share = Math.max(25, Math.min(75, Math.round(value)));
+      pair.style.setProperty("--video", share + "fr");
+      pair.style.setProperty("--slides", (100 - share) + "fr");
+      split.setAttribute("aria-valuenow", share);
+      split.setAttribute("aria-valuetext", "영상 " + share + "%, 슬라이드 " + (100 - share) + "%");
+      split.dataset.ratio = share + " : " + (100 - share);
+    }
+    function orient() {
+      split.setAttribute("aria-orientation", portrait.matches ? "horizontal" : "vertical");
+    }
+    portrait.addEventListener("change", orient);
+    orient();
+    setShare(share);
+    reset.addEventListener("click", () => setShare(50));
+    split.addEventListener("keydown", event => {
+      const step = event.shiftKey ? 1 : 5;
+      const values = {ArrowLeft: share - step, ArrowUp: share - step,
+        ArrowRight: share + step, ArrowDown: share + step, Home: 25, End: 75, Enter: 50};
+      if (!Object.hasOwn(values, event.key)) return;
+      event.preventDefault();
+      setShare(values[event.key]);
+    });
+    let drag;
+    split.addEventListener("pointerdown", event => {
+      if (!event.isPrimary || event.button !== 0) return;
+      const vertical = portrait.matches;
+      const size = vertical ? "clientHeight" : "clientWidth";
+      const axis = vertical ? "clientY" : "clientX";
+      drag = {axis, start: event[axis], share, length: pair[size] - split[size]};
+      split.setPointerCapture(event.pointerId);
+      split.classList.add("dragging");
+    });
+    split.addEventListener("pointermove", event => {
+      if (!drag || !split.hasPointerCapture(event.pointerId)) return;
+      setShare(drag.share + 100 * (event[drag.axis] - drag.start) / drag.length);
+    });
+    split.addEventListener("lostpointercapture", () => {
+      drag = null;
+      split.classList.remove("dragging");
+    });
+
+    // Keep the same media elements mounted so entering fullscreen never restarts HLS.
+    const background = [];
+    function setFull(on) {
+      view.classList.toggle("is-full", on);
+      full.textContent = on ? "전체화면 종료" : "함께 전체화면";
+      full.setAttribute("aria-pressed", String(on));
+      if (!on) {
+        background.splice(0).forEach(node => { node.inert = false; });
+        if (panel.open) full.focus({preventScroll: true});
+      }
+    }
+    function leave() {
+      if (document.fullscreenElement === view) document.exitFullscreen();
+      else setFull(false);
+    }
+    document.addEventListener("fullscreenchange", () => {
+      if (document.fullscreenElement === view) setFull(true);
+      else if (!document.fullscreenElement && view.classList.contains("is-full")) setFull(false);
+    });
+    full.addEventListener("click", async () => {
+      if (view.classList.contains("is-full")) return leave();
+      if (document.fullscreenEnabled && view.requestFullscreen) {
+        try {
+          await view.requestFullscreen();
+          return;
+        } catch {
+          // Some mobile browsers allow native fullscreen for video only.
+        }
+      }
+      if (!panel.open) return;
+      for (let node = view; node !== document.body; node = node.parentElement) {
+        for (const sibling of node.parentElement.children) {
+          if (sibling === node || sibling.inert) continue;
+          sibling.inert = true;
+          background.push(sibling);
+        }
+      }
+      setFull(true);
+      full.focus({preventScroll: true});
+    });
+    view.addEventListener("keydown", event => {
+      if (event.key === "Escape" && background.length && !event.defaultPrevented) leave();
+    });
+    panel.addEventListener("toggle", () => {
+      if (!panel.open && view.classList.contains("is-full")) leave();
+    });
+  }
+
   function connectSlides(panel, video) {
+    const view = panel.querySelector(".lecture-view");
+    if (view) setupLectureView(panel, view);
     const frame = panel.querySelector("[data-deck]");
     const topics = panel.querySelector("select");
     const slides = panel.querySelector(".lecture-slides");
@@ -66,7 +165,10 @@
       enlarge(!slides.classList.contains("enlarged"));
     });
     zoom.addEventListener("keydown", event => {
-      if (event.key === "Escape") enlarge(false);
+      if (event.key === "Escape" && slides.classList.contains("enlarged")) {
+        event.preventDefault();
+        enlarge(false);
+      }
     });
     zoom.addEventListener("blur", () => enlarge(false));
     function openLinkedLecture() {
