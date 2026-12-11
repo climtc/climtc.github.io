@@ -10,10 +10,89 @@
   });
   const search = document.getElementById("public-search");
   const items = [...document.querySelectorAll(".searchable")];
+  function connectSlides(panel, video) {
+    const frame = panel.querySelector("[data-deck]");
+    const topics = panel.querySelector("select");
+    const slides = panel.querySelector(".lecture-slides");
+    const zoom = panel.querySelector(".slide-zoom");
+    const slideError = panel.querySelector(".slide-error");
+    const cues = Array.from(topics.options, option => ({
+      start: Number(option.value), slide: Number(option.dataset.slide)
+    }));
+    let deck;
+    let shown = -1;
+    function followTime() {
+      let index = cues.length - 1;
+      while (index > 0 && video.currentTime < cues[index].start) index--;
+      if (topics.selectedIndex !== index) topics.selectedIndex = index;
+      if (panel.open && deck && shown !== index) {
+        deck.show(cues[index].slide);
+        shown = index;
+      }
+    }
+    frame.addEventListener("load", () => {
+      if (!frame.hasAttribute("src") || frame.contentDocument?.URL === "about:blank") return;
+      const doc = frame.contentDocument;
+      if (!doc || typeof frame.contentWindow.show !== "function" ||
+          !cues.every(cue => cue.slide < doc.querySelectorAll(".slide").length)) {
+        slideError.hidden = false;
+        return;
+      }
+      // Keep the standalone presentation unchanged. The video controls this view.
+      doc.querySelector(".controls")?.remove();
+      deck = frame.contentWindow;
+      shown = -1;
+      followTime();
+      zoom.hidden = false;
+    });
+    video.addEventListener("loadedmetadata", () => {
+      topics.disabled = false;
+      followTime();
+    });
+    for (const event of ["timeupdate", "seeking", "seeked", "ended"]) {
+      video.addEventListener(event, followTime);
+    }
+    topics.addEventListener("change", () => {
+      video.currentTime = Number(topics.value);
+      followTime();
+    });
+    function enlarge(on) {
+      slides.classList.toggle("enlarged", on);
+      zoom.textContent = on ? "원래 크기" : "슬라이드 확대";
+      zoom.setAttribute("aria-expanded", String(on));
+    }
+    zoom.addEventListener("click", () => {
+      zoom.focus({preventScroll: true});
+      enlarge(!slides.classList.contains("enlarged"));
+    });
+    zoom.addEventListener("keydown", event => {
+      if (event.key === "Escape") enlarge(false);
+    });
+    zoom.addEventListener("blur", () => enlarge(false));
+    function openLinkedLecture() {
+      if (location.hash === "#" + panel.id) panel.open = true;
+    }
+    window.addEventListener("hashchange", openLinkedLecture);
+    openLinkedLecture();
+    video.addEventListener("error", () => { topics.disabled = true; });
+    panel.addEventListener("toggle", () => {
+      if (panel.open) {
+        if (!frame.hasAttribute("src")) frame.src = frame.dataset.deck;
+        followTime();
+      } else {
+        enlarge(false);
+        // Stop the deck's orbital animation while the player is hidden.
+        if (deck) deck.show(0);
+        shown = -1;
+      }
+    });
+  }
+
   for (const panel of document.querySelectorAll(".lecture-video")) {
     const video = panel.querySelector("video");
     const status = panel.querySelector('[role="status"]');
     const stream = new URL(video.dataset.stream, document.baseURI);
+    if (panel.querySelector("[data-deck]")) connectSlides(panel, video);
     let player;
     let loading = false;
     function failed() {
@@ -31,6 +110,7 @@
         player?.stopLoad();
         return;
       }
+      video.preload = "metadata";
       if (player) {
         player.startLoad(video.currentTime);
         return;
