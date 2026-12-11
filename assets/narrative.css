@@ -13,3 +13,16 @@
 .presentation-title [aria-hidden] { font-size: .65em; white-space: nowrap; }
 .presentation p { margin: 3px 0 0; color: var(--muted); font-size: 14px; line-height: 1.7; overflow-wrap: anywhere; }
 .presentation time { white-space: nowrap; }
+.lecture-video { margin-top: 10px; max-width: 900px; }
+.lecture-video summary {
+  display: flex; align-items: center; gap: 9px; width: fit-content;
+  padding: 0 14px; min-height: 44px; border: 1px solid var(--line); border-radius: 6px;
+  font: 600 14px var(--sans); color: var(--green); cursor: pointer; list-style: none;
+}
+.lecture-video summary::-webkit-details-marker { display: none; }
+.lecture-video summary::before { content: ""; border: 5px solid transparent; border-left: 8px solid currentColor; border-right: 0; }
+.lecture-video[open] summary::before { transform: rotate(90deg); }
+.lecture-video summary:hover { border-color: var(--green); }
+.lecture-video summary:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+.lecture-video summary span { color: var(--muted); font-weight: 400; font-variant-numeric: tabular-nums; }
+.lecture-video video { display: block; margin-top: 12px; width: 100%; aspect-ratio: 16/9; background: #101814; border-radius: 6px; }

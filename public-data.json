@@ -235,7 +235,9 @@
       "event_date": "2026-11-30",
       "year": "2026",
       "url": "https://climtc.github.io/projects/jeju-higher-education-forum-2026-v37.html",
-      "status": "completed"
+      "status": "completed",
+      "video_url": "projects/jeju-2026-video/index.m3u8",
+      "video_duration": "24:58"
     },
     {
       "id": "lecture-gyeongnam-master-teachers-2026",

@@ -10,6 +10,73 @@
   });
   const search = document.getElementById("public-search");
   const items = [...document.querySelectorAll(".searchable")];
+  for (const panel of document.querySelectorAll(".lecture-video")) {
+    const video = panel.querySelector("video");
+    const status = panel.querySelector('[role="status"]');
+    const stream = new URL(video.dataset.stream, document.baseURI);
+    let player;
+    let loading = false;
+    function failed() {
+      status.textContent = "영상을 불러오지 못했습니다. 닫았다가 다시 열어 주세요.";
+      status.hidden = false;
+      player?.destroy();
+      player = null;
+      video.removeAttribute("src");
+      video.load();
+    }
+    video.addEventListener("error", failed);
+    panel.addEventListener("toggle", async () => {
+      if (!panel.open) {
+        video.pause();
+        player?.stopLoad();
+        return;
+      }
+      if (player) {
+        player.startLoad(video.currentTime);
+        return;
+      }
+      if (loading || video.hasAttribute("src")) return;
+      video.poster = new URL("poster.jpg", stream).href;
+      status.hidden = true;
+      const nativeHls = video.canPlayType("application/vnd.apple.mpegurl");
+      if (nativeHls && (!window.MediaSource || navigator.vendor === "Apple Computer, Inc.")) {
+        video.src = stream.href;
+        return;
+      }
+      loading = true;
+      try {
+        if (!window.Hls) {
+          await new Promise((resolve, reject) => {
+            const script = document.createElement("script");
+            script.src = new URL("hls.light.min.js", stream).href;
+            script.onload = resolve;
+            script.onerror = reject;
+            document.head.append(script);
+          });
+        }
+        if (!panel.open) return;
+        if (!window.Hls.isSupported()) {
+          if (nativeHls) {
+            video.src = stream.href;
+            return;
+          }
+          status.textContent = "이 브라우저에서는 강연 영상 재생을 지원하지 않습니다.";
+          status.hidden = false;
+          return;
+        }
+        player = new window.Hls({ enableWorker: false, maxBufferLength: 16, maxMaxBufferLength: 24 });
+        player.on(window.Hls.Events.ERROR, (_, data) => {
+          if (data.fatal) failed();
+        });
+        player.loadSource(stream.href);
+        player.attachMedia(video);
+      } catch {
+        failed();
+      } finally {
+        loading = false;
+      }
+    });
+  }
   const sections = [...document.querySelectorAll(".collection")];
   const clear = document.getElementById("clear-search");
   document.getElementById("search-bar").hidden = false;
@@ -19,6 +86,7 @@
     items.forEach(item => {
       const match = `${item.dataset.search || ""} ${item.textContent}`.normalize("NFC").toLocaleLowerCase().includes(query);
       item.hidden = !match;
+      if (!match) item.querySelectorAll(".lecture-video[open]").forEach(panel => { panel.open = false; });
       count += Number(match);
     });
     sections.forEach(section => { section.hidden = ![...section.querySelectorAll(".searchable")].some(item => !item.hidden); });
