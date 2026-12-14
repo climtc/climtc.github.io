@@ -16,9 +16,14 @@
     const full = view.querySelector(".pair-full");
     const reset = view.querySelector(".split-reset");
     const portrait = matchMedia("(orientation: portrait)");
+    const youtube = pair.querySelector("[data-youtube]");
     let share = 50;
     function setShare(value) {
-      share = Math.max(25, Math.min(75, Math.round(value)));
+      // The YouTube viewport must remain at least 200px on both axes.
+      const space = portrait.matches ? pair.clientHeight - split.clientHeight : pair.clientWidth - split.clientWidth;
+      const minimum = youtube && space > 0 ? Math.min(75, Math.max(25, Math.ceil(20000 / space))) : 25;
+      split.setAttribute("aria-valuemin", minimum);
+      share = Math.max(minimum, Math.min(75, Math.round(value)));
       pair.style.setProperty("--video", share + "fr");
       pair.style.setProperty("--slides", (100 - share) + "fr");
       split.setAttribute("aria-valuenow", share);
@@ -31,6 +36,7 @@
     portrait.addEventListener("change", orient);
     orient();
     setShare(share);
+    if (youtube) new ResizeObserver(() => setShare(share)).observe(pair);
     reset.addEventListener("click", () => setShare(50));
     split.addEventListener("keydown", event => {
       const step = event.shiftKey ? 1 : 5;
@@ -107,6 +113,149 @@
     });
   }
 
+  // Expose the talk's relative timeline to the same slide controller used for Jeju.
+  function youtubeLecture(panel) {
+    const host = panel.querySelector("[data-youtube]");
+    const start = Number(host.dataset.start), end = Number(host.dataset.end);
+    const duration = end - start;
+    const bar = panel.querySelector(".lecture-time input");
+    const elapsed = panel.querySelector(".lecture-time span");
+    const replay = panel.querySelector(".lecture-time button");
+    const status = panel.querySelector('[role="status"]');
+    const clock = new EventTarget();
+    let player, timer, timeout, loading = false, ready = false, finished = false;
+    let position = 0, dragging = false;
+    function display(seconds) {
+      const t = Math.floor(seconds);
+      bar.value = t;
+      elapsed.textContent = [Math.floor(t / 60), t % 60].map(n => String(n).padStart(2,"0")).join(":");
+      bar.setAttribute("aria-valuetext", elapsed.textContent + " / " + bar.nextElementSibling.textContent);
+    }
+    function update(seconds) {
+      position = seconds;
+      if (!dragging) display(position);
+      clock.dispatchEvent(new Event("timeupdate"));
+    }
+    function halt() {
+      clearInterval(timer);
+      timer = null;
+    }
+    function clip(seconds) {
+      return {videoId: host.dataset.youtube, startSeconds: start + seconds, endSeconds: end};
+    }
+    function finish() {
+      if (finished) return;
+      finished = true;
+      halt();
+      player.pauseVideo();
+      // A click on YouTube's own play button must also restart at the talk.
+      player.cueVideoById(clip(0));
+      update(duration);
+      replay.hidden = false;
+    }
+    function seek(seconds) {
+      if (!ready || !panel.open) return;
+      if (seconds >= duration) return finish();
+      const state = player.getPlayerState();
+      const restart = finished || state !== 2;
+      finished = false;
+      replay.hidden = true;
+      halt();
+      update(seconds);
+      // Preserve the native end bound on playback and keep a paused seek paused.
+      if (restart) player.loadVideoById(clip(seconds));
+      else player.seekTo(start + seconds, true);
+    }
+    Object.defineProperty(clock, "currentTime", {get: () => position, set: seek});
+    function sample() {
+      if (!ready || finished || !panel.open) return;
+      const now = player.getCurrentTime();
+      if (!Number.isFinite(now)) return;
+      // YouTube may drop endSeconds after seekTo. Guard native seeks as well.
+      if (now >= end) return finish();
+      if (now < start - 0.5) {
+        player.seekTo(start, true);
+        return;
+      }
+      update(Math.max(0, now - start));
+    }
+    function stateChanged({data}) {
+      halt();
+      if (!ready) return;
+      if (!panel.open) {
+        if (data === 1) player.pauseVideo();
+        return;
+      }
+      if (data === 0) return finish();
+      if (data === 1) {
+        finished = false;
+        replay.hidden = true;
+        timer = setInterval(sample, 150);
+        sample();
+      } else if (data === 2 && !finished && player.getCurrentTime() > 0) {
+        sample();
+      }
+    }
+    function failed() {
+      halt();
+      clearTimeout(timeout);
+      loading = ready = false;
+      bar.disabled = replay.hidden = true;
+      clock.dispatchEvent(new Event("error"));
+      status.textContent = "영상이 열리지 않으면 아래 유튜브 링크를 이용해 주세요.";
+      status.hidden = false;
+      player?.destroy();
+      player = null;
+      host.replaceChildren();
+    }
+    function mount() {
+      if (!panel.open) { clearTimeout(timeout); loading = false; return; }
+      const frame = document.createElement("iframe");
+      frame.title = "강원대 자유전공 포럼 특별 강연 · YouTube";
+      frame.referrerPolicy = "strict-origin-when-cross-origin";
+      frame.allow = "autoplay; encrypted-media; picture-in-picture";
+      const params = new URLSearchParams({enablejsapi: 1, origin: location.origin,
+        start, end, playsinline: 1, fs: 0, rel: 0});
+      frame.src = "https://www.youtube.com/embed/" + host.dataset.youtube + "?" + params;
+      host.replaceChildren(frame);
+      player = new YT.Player(frame, {events: {
+        onReady() {
+          clearTimeout(timeout);
+          ready = true;
+          loading = finished = bar.disabled = false;
+          status.hidden = true;
+          update(0);
+          clock.dispatchEvent(new Event("loadedmetadata"));
+        },
+        onStateChange: stateChanged, onError: failed
+      }});
+    }
+    replay.addEventListener("click", () => seek(0));
+    bar.addEventListener("pointercancel", () => { dragging = false; display(position); });
+    bar.addEventListener("blur", () => { dragging = false; display(position); });
+    bar.addEventListener("input", () => { dragging = true; display(Number(bar.value)); });
+    bar.addEventListener("change", () => { dragging = false; seek(Number(bar.value)); });
+    panel.addEventListener("toggle", () => {
+      if (!panel.open) {
+        dragging = false;
+        halt();
+        if (ready) player.pauseVideo();
+        return;
+      }
+      if (ready || loading) return;
+      loading = true;
+      status.hidden = true;
+      timeout = setTimeout(failed, 30000);
+      if (window.YT?.Player) return mount();
+      window.onYouTubeIframeAPIReady = () => { if (loading) mount(); };
+      const script = document.createElement("script");
+      script.src = "https://www.youtube.com/iframe_api";
+      script.onerror = failed;
+      document.head.append(script);
+    });
+    return clock;
+  }
+
   function connectSlides(panel, video) {
     const view = panel.querySelector(".lecture-view");
     if (view) setupLectureView(panel, view);
@@ -138,7 +287,10 @@
         return;
       }
       // Keep the standalone presentation unchanged. The video controls this view.
-      doc.querySelector(".controls")?.remove();
+      if (panel.querySelector("[data-youtube]")) {
+        // v21 show() still needs the hidden navigation buttons.
+        doc.querySelector(".nav")?.style.setProperty("display", "none", "important");
+      } else doc.querySelector(".controls")?.remove();
       deck = frame.contentWindow;
       shown = -1;
       followTime();
@@ -191,6 +343,10 @@
   }
 
   for (const panel of document.querySelectorAll(".lecture-video")) {
+    if (panel.querySelector("[data-youtube]")) {
+      connectSlides(panel, youtubeLecture(panel));
+      continue;
+    }
     const video = panel.querySelector("video");
     const status = panel.querySelector('[role="status"]');
     const stream = new URL(video.dataset.stream, document.baseURI);
