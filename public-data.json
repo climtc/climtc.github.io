@@ -563,6 +563,17 @@
       "year": "2026",
       "url": "https://climtc.github.io/projects/chungnam-teacher-lecture-2026.html",
       "status": "completed"
+    },
+    {
+      "id": "lecture-national-education-ai-frontier-2026",
+      "type": "presentation",
+      "title": "국가교육체제와 AI프론티어",
+      "event_name": "",
+      "venue": "",
+      "event_date": "2026-12-18",
+      "year": "2026",
+      "url": "https://climtc.github.io/projects/national-education-ai-frontier-2026-v19.html",
+      "status": "completed"
     }
   ],
   "paper_collection": {
