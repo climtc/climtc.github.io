@@ -574,6 +574,17 @@
       "year": "2026",
       "url": "https://climtc.github.io/projects/national-education-ai-frontier-2026-v19.html",
       "status": "completed"
+    },
+    {
+      "id": "lecture-university-ai-basic-curriculum-2026",
+      "type": "presentation",
+      "title": "중앙정부 AI 인재양성 정책 생태계에서 대학 AI 기본교육과정의 위치",
+      "event_name": "2026년 대학 AI 기본교육과정 개발 지원 사업 성과공유회",
+      "venue": "",
+      "event_date": "2026-12-22",
+      "year": "2026",
+      "url": "https://climtc.github.io/projects/university-ai-basic-curriculum-2026-v28.html",
+      "status": "completed"
     }
   ],
   "paper_collection": {
