@@ -897,6 +897,47 @@
       ],
       "slug": "algorithm-publicness-2026",
       "url": "https://climtc.github.io/published-papers/papers/algorithm-publicness-2026.html"
+    },
+    {
+      "id": "paper-diversity-paradox-2026",
+      "year": "2026",
+      "month": "12",
+      "title": "인공지능 개인맞춤 교육은 왜 역설적인가 -다양성 역설과 학교의 과제",
+      "subtitle": "",
+      "authors": [
+        "임완철"
+      ],
+      "journal": "학교와 수업 연구",
+      "volume": "11",
+      "issue": "3",
+      "pages": "1–22",
+      "doi": "10.23041/jsst.2026.11.3.001",
+      "kind": "논문",
+      "method": "정책 문서와 선행연구의 비판적 검토, 개념 분석과 철학적 논증",
+      "themes": [
+        "personalization",
+        "institutions"
+      ],
+      "tags": [
+        "개인맞춤교육",
+        "다양성 역설",
+        "개인단위 최적화",
+        "공통세계",
+        "수업 설계"
+      ],
+      "summary": "AI가 과거 성취에 맞춰 과제를 거듭 추천하면 학생마다 다른 길로 배우면서도 각자가 접하는 주제와 관점의 폭은 좁아질 수 있다. 이 글은 이런 ‘다양성 역설’을 다루기 위해 학생들이 각자 받은 설명과 과제를 비교하고 함께 풀 문제를 다시 정하는 수업을 제안한다. 교사에게는 추천을 멈출 권한이, 학생에게는 자신의 학습 경로를 바꿀 권리가 필요하다.",
+      "question": "학생마다 다른 길로 배우게 할 때, 한 학생이 아직 가 보지 않은 길을 탐색할 기회는 어떻게 보장할 수 있을까?",
+      "role": "2024년 AI 디지털교과서 정책 연구에서 제기한 역설을 다시 살핀다. 학생 사이의 차이와 한 학생 안의 경험의 폭을 구분하고, 서로 다른 길로 배운 학생들이 교실에서 만나 무엇을 함께 할 수 있는지 묻는다.",
+      "metadata_url": "https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART003415607",
+      "original_url": "https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART003415607",
+      "original_label": "KCI에서 서지와 원문 보기",
+      "access_note": "KCI 논문 상세 페이지에서 ‘KCI 원문 내려받기’를 선택하면 PDF를 볼 수 있다.",
+      "related_books": [
+        "book-teaching-ai",
+        "book-algorithm-thought-paradox"
+      ],
+      "slug": "diversity-paradox-2026",
+      "url": "https://climtc.github.io/published-papers/papers/diversity-paradox-2026.html"
     }
   ],
   "narrative": {
@@ -970,6 +1011,10 @@
           [
             "project-edu-ai-rmf",
             "교육AI 위험관리 프레임워크"
+          ],
+          [
+            "paper-diversity-paradox-2026",
+            "다양성 역설과 학교의 과제"
           ]
         ]
       }
@@ -1057,6 +1102,10 @@
           [
             "paper-algorithm-publicness-2026",
             "알고리듬 공공성 연구"
+          ],
+          [
+            "paper-diversity-paradox-2026",
+            "다양성 역설과 학교의 과제"
           ]
         ]
       },
