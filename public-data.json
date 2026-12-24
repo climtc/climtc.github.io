@@ -585,6 +585,18 @@
       "year": "2026",
       "url": "https://climtc.github.io/projects/university-ai-basic-curriculum-2026-v28.html",
       "status": "completed"
+    },
+    {
+      "id": "lecture-ebs-future-education-2026",
+      "type": "presentation",
+      "title": "다음 세대에게 남겨야 할 힘",
+      "event_name": "EBS 보도특집 〈AI가 답하는 시대, 교육의 미래는?〉 4부",
+      "venue": "",
+      "event_date": "2026-12-23",
+      "year": "2026",
+      "url": "https://climtc.github.io/projects/ebs-future-education-2026.html",
+      "status": "completed",
+      "broadcast_url": "https://www.youtube.com/watch?v=7M4f2CsmnTQ"
     }
   ],
   "paper_collection": {
